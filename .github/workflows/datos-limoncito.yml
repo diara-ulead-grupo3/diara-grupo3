@@ -6,18 +6,21 @@
 # - Las fotos descargadas y las detecciones se guardan en la caché de Actions: cada día solo se
 #   procesan las fotos nuevas.
 # - La clave de Gemini se lee del secreto GEMINI_API_KEY. Si no existe, se omite ese paso.
+# - El bot guarda SOLO archivos de data/ directamente en main (excepción acordada a la regla 2 del
+#   README): nunca cambia código, y así la plataforma publicada siempre muestra los datos del día.
 name: Datos Limoncito
 
 on:
   workflow_dispatch:
   push:
-    branches: [datos-automatizacion]
+    branches: [main]
     paths: ["scripts/**", ".github/workflows/datos-limoncito.yml"]
   schedule:
     - cron: "15 12 * * *"   # 12:15 UTC = 6:15 a. m. en Costa Rica
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: datos-limoncito
@@ -30,11 +33,9 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
-      # Siempre se trabaja sobre la rama de datos, aunque la ejecución diaria se dispare desde main:
-      # así el bot nunca hace cambios directos en main (regla del grupo); los datos llegan a main por PR.
       - uses: actions/checkout@v4
         with:
-          ref: datos-automatizacion
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -65,10 +66,21 @@ jobs:
           git config user.name "datos-limoncito[bot]"
           git config user.email "datos-limoncito@users.noreply.github.com"
           git add data/datos_limoncito.json data/fotos_limoncito.json data/alertas_limoncito.json data/limoncito
+          # Seguridad: el bot solo puede subir archivos dentro de data/.
+          if git diff --cached --name-only | grep -v '^data/'; then
+            echo "El bot intentó guardar archivos fuera de data/; se cancela." && exit 1
+          fi
           if git diff --cached --quiet; then
             echo "Sin cambios en los datos."
           else
             git commit -m "Datos Limoncito: actualización automática $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash origin datos-automatizacion
-            git push origin HEAD:datos-automatizacion
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
           fi
+
+      # Los cambios que sube el bot no siempre disparan la publicación de Pages: se pide a mano.
+      - name: Publicar la plataforma con los datos nuevos
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "No se pudo pedir la publicación de Pages."
