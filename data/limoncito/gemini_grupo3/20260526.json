@@ -4,27 +4,110 @@
   {
    "nombre_imagen": "IMG_CAM_01_20260526_081004.jpg",
    "fecha_hora": "2026-05-26 08:10:04",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Andamios",
+    "Grua movil"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se aprecian personas en la zona visible para evaluar el uso de EPP."
+   },
+   "actividad_desarrollada": "Sin actividad visible al momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "Nublado",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados intermedios",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260526_105630.jpg",
    "fecha_hora": "2026-05-26 10:56:30",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Manipulador telescopico",
+    "Andamio"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la zona de trabajo."
+   },
+   "actividad_desarrollada": "Trabajos en infraestructura interior con andamios y maquinaria",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Buena"
+   },
+   "etapa_constructiva": "Acabados y estructura interna",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260526_124031.jpg",
    "fecha_hora": "2026-05-26 12:40:31",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Andamios",
+    "Minicargador"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "Parcialmente nublado",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260526_140343.jpg",
    "fecha_hora": "2026-05-26 14:03:43",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 4,
+   "seguridad_laboral": {
+    "uso_casco": "Parcial",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "Se distinguen algunos trabajadores abajo, pero la calidad de la imagen impide verificar el EPP con detalle."
+   },
+   "actividad_desarrollada": "Trabajos generales en area interior y uso de andamios",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260526_152655.jpg",
    "fecha_hora": "2026-05-26 15:26:55",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas claramente en la zona de trabajo."
+   },
+   "actividad_desarrollada": "Sin actividad visible al momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados internos",
+   "certeza": "Media"
   }
  ],
  "total": 5,
