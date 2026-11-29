@@ -49,6 +49,17 @@ Desarrollar una plataforma de monitoreo ciudadano de obras públicas que permita
 7. Mantener actualizada la documentación.
 8. Cada integrante debe probar su módulo antes de integrarlo.
 
+**Excepción a la regla 2 (acordada el 28-nov-2026):** el workflow "Datos Limoncito" guarda todos los días
+los datos actualizados directamente en `main`. Solo puede tocar archivos de `data/` (si intenta otra cosa, se
+cancela) y nunca cambia código. Así la plataforma publicada muestra siempre los datos del día.
+
+## Plataforma y datos
+
+- Plataforma publicada (GitHub Pages desde `main`): https://diara-ulead-grupo3.github.io/diara-grupo3/frontend/
+- Datos reales: `data/datos_limoncito.json` (un registro por día), `data/fotos_limoncito.json` y
+  `data/alertas_limoncito.json`. `data/datos_demo.json` son datos simulados, solo para pruebas.
+- Cómo se generan: `documentacion/datos-automatizacion.md`.
+
 ## Fechas importantes
 
 - 3 de diciembre: Desarrollo individual.
