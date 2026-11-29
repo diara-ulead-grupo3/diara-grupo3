@@ -1,7 +1,7 @@
 # Actualiza los datos reales de la Escuela de Limoncito (módulo de datos y automatización, Grupo 3).
 #
 # - Se ejecuta a mano (Actions > "Datos Limoncito" > Run workflow), al subir cambios a los scripts
-#   y todos los días a las 6:15 a. m. hora de Costa Rica (la programación diaria solo funciona
+#   y tres veces al día (2:40 a. m., 6:15 a. m. y 2:40 p. m. hora de Costa Rica) (la programación diaria solo funciona
 #   cuando este archivo está en la rama principal).
 # - Las fotos descargadas y las detecciones se guardan en la caché de Actions: cada día solo se
 #   procesan las fotos nuevas.
@@ -15,8 +15,13 @@ on:
   push:
     branches: [main]
     paths: ["scripts/**", ".github/workflows/datos-limoncito.yml"]
+  # Tres horarios: GitHub a veces atrasa o se salta corridas programadas, y el proceso es incremental
+  # (solo trabaja lo nuevo), así que repetirlo no duplica nada. La cuota gratuita de Gemini se renueva
+  # a medianoche del Pacífico (2:00 a. m. en Costa Rica): la primera corrida la aprovecha completa.
   schedule:
-    - cron: "15 12 * * *"   # 12:15 UTC = 6:15 a. m. en Costa Rica
+    - cron: "40 8 * * *"    # 2:40 a. m. en Costa Rica
+    - cron: "15 12 * * *"   # 6:15 a. m. en Costa Rica
+    - cron: "40 20 * * *"   # 2:40 p. m. en Costa Rica
 
 permissions:
   contents: write

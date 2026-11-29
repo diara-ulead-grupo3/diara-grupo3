@@ -23,7 +23,7 @@ pip install -r scripts/requirements.txt
 bash scripts/actualizar.sh          # corre los 7 pasos; cada uno procesa solo lo nuevo
 ```
 
-En GitHub corre solo con el workflow `.github/workflows/datos-limoncito.yml`: a mano, al cambiar los scripts y todos los días a las 6:15 a. m. (hora de Costa Rica). La programación diaria funciona cuando el workflow está en la rama principal. La clave de Gemini se guarda como secreto del repositorio (`GEMINI_API_KEY`) y **nunca** va en el código.
+En GitHub corre solo con el workflow `.github/workflows/datos-limoncito.yml`: a mano, al cambiar los scripts y tres veces al día: 2:40 a. m. (recién renovada la cuota gratuita de Gemini), 6:15 a. m. y 2:40 p. m. (hora de Costa Rica). Como es incremental, repetirlo no duplica nada y sirve de respaldo si GitHub se salta una corrida programada. La programación diaria funciona cuando el workflow está en la rama principal. La clave de Gemini se guarda como secreto del repositorio (`GEMINI_API_KEY`) y **nunca** va en el código.
 
 ## 3. Proceso
 
