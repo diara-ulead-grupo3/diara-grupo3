@@ -2,26 +2,6 @@
  "fecha": "20260428",
  "images": [
   {
-   "nombre_imagen": "IMG_CAM_01_20260428_111708.jpg",
-   "fecha_hora": "2026-04-28 11:17:08",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-  },
-  {
-   "nombre_imagen": "IMG_CAM_01_20260428_124027.jpg",
-   "fecha_hora": "2026-04-28 12:40:27",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-  },
-  {
-   "nombre_imagen": "IMG_CAM_01_20260428_140347.jpg",
-   "fecha_hora": "2026-04-28 14:03:47",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-  },
-  {
-   "nombre_imagen": "IMG_CAM_01_20260428_152704.jpg",
-   "fecha_hora": "2026-04-28 15:27:04",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-  },
-  {
    "nombre_imagen": "IMG_CAM_01_20260428_091157.jpg",
    "fecha_hora": "2026-04-28 09:11:57",
    "maquinaria": [
@@ -41,6 +21,92 @@
    },
    "etapa_constructiva": "Estructura y cerramientos",
    "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260428_111708.jpg",
+   "fecha_hora": "2026-04-28 11:17:08",
+   "maquinaria": [],
+   "personas_trabajadoras": 5,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "Baja resolucion de imagen impide verificar EPP completo"
+   },
+   "actividad_desarrollada": "Trabajos generales en planta baja de la estructura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Obra gris con estructura metalica de cubierta y andamios",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260428_124027.jpg",
+   "fecha_hora": "2026-04-28 12:40:27",
+   "maquinaria": [
+    "Andamios",
+    "Betonera"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Si",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "Se observa un trabajador con chaleco reflectivo, pero por la resolucion no se distingue el casco con claridad."
+   },
+   "actividad_desarrollada": "Trabajos generales en area interior de la edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura gris y acabados internos",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260428_140347.jpg",
+   "fecha_hora": "2026-04-28 14:03:47",
+   "maquinaria": [
+    "Manipulador telescopico",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen para evaluar el uso de EPP."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260428_152704.jpg",
+   "fecha_hora": "2026-04-28 15:27:04",
+   "maquinaria": [
+    "Manipulador telescopico",
+    "Vehiculo utilitario",
+    "Generador electrico"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores claramente en la toma para evaluar EPP."
+   },
+   "actividad_desarrollada": "Trabajos generales en estructura de concreto y cubierta metalica",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
   }
  ],
  "total": 5,

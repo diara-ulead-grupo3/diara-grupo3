@@ -4,27 +4,105 @@
   {
    "nombre_imagen": "IMG_CAM_01_20260429_081724.jpg",
    "fecha_hora": "2026-04-29 08:17:24",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "Si",
+    "uso_chaleco": "Si",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "Se observa un trabajador con equipo de proteccion basico en la zona inferior."
+   },
+   "actividad_desarrollada": "Trabajos generales en obra gris",
+   "condiciones_climaticas": {
+    "clima_general": "Despejado",
+    "visibilidad": "Buena"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260429_104226.jpg",
    "fecha_hora": "2026-04-29 10:42:26",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Grua telescopica"
+   ],
+   "personas_trabajadoras": 2,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Baja calidad de imagen impide ver detalles de EPP."
+   },
+   "actividad_desarrollada": "Trabajos generales en obra",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Baja"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260429_124716.jpg",
    "fecha_hora": "2026-04-29 12:47:16",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Ninguna actividad visible al momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "Despejado",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura principal y cerramientos en ejecucion",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260429_141031.jpg",
    "fecha_hora": "2026-04-29 14:10:31",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Manipulador telescopico",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 4,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Se distinguen personas con chaleco reflectivo, pero la resolucion impide confirmar cascos y arneses."
+   },
+   "actividad_desarrollada": "Trabajos generales en planta baja y montaje de estructura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260429_153348.jpg",
    "fecha_hora": "2026-04-29 15:33:48",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Andamios",
+    "Estructura metalica de techo"
+   ],
+   "personas_trabajadoras": 5,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "La resolucion de la imagen no permite distinguir con claridad el equipo de proteccion individual, excepto algunos chalecos reflectivos."
+   },
+   "actividad_desarrollada": "Trabajos generales en area interior de la edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Baja"
   }
  ],
  "total": 5,

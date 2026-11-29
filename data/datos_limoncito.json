@@ -1,6 +1,6 @@
 {
  "tipo_datos": "REALES · Fotos de la cámara dIAra (CGR) · Procesamiento: Grupo 3, LEAD University",
- "generado": "2026-11-28T18:21:35+00:00",
+ "generado": "2026-11-29T00:57:43+00:00",
  "obra": {
   "id": "limoncito",
   "nombre": "Escuela Barrio Limoncito",
@@ -12202,8 +12202,8 @@
   },
   {
    "fecha": "2026-04-28",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 5,
+   "maquinaria_detectada": 5,
    "casco": "No determinable",
    "chaleco": "Parcial",
    "estado_datos": "disponible",
@@ -12249,18 +12249,22 @@
    "n_fotos_con_personas": 18,
    "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
    "maquinaria_lista": [
-    "Andamios"
+    "Andamios",
+    "Betonera",
+    "Generador electrico",
+    "Manipulador telescopico",
+    "Vehiculo utilitario"
    ],
    "lluvia_observada": false,
-   "resumen_dia": "La cámara tomó 26 fotos; 26 sirvieron para analizar la obra. Se vieron personas en 18 fotos (hasta 4 en una misma foto, según Gemini). Maquinaria visible: andamios. Esto indica presencia de trabajo, no avance de la obra.",
+   "resumen_dia": "La cámara tomó 26 fotos; 26 sirvieron para analizar la obra. Se vieron personas en 18 fotos (hasta 5 en una misma foto, según Gemini). Maquinaria visible: andamios, betonera, generador electrico, manipulador telescopico, vehiculo utilitario. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-04-29",
-   "personas_detectadas": 9,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 5,
+   "maquinaria_detectada": 4,
+   "casco": "Si",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12302,18 +12306,23 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 21,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 21 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Estructura metalica de techo",
+    "Grua telescopica",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 21 fotos (hasta 5 en una misma foto, según Gemini). Maquinaria visible: andamios, estructura metalica de techo, grua telescopica, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-04-30",
-   "personas_detectadas": 8,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 3,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12355,10 +12364,14 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 18,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 18 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Cargador frontal",
+    "Manipulador telescopico",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 18 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: cargador frontal, manipulador telescopico, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
