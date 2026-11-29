@@ -41,3 +41,22 @@ function initExtras(){
  for(const [id,delta] of [['prev-month',-1],['next-month',1]])$(id).onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+delta,1,12);renderCalendar();};
  $('share').onclick=async()=>{const url=new URL(location.href);url.hash='inicio';try{if(navigator.share){await navigator.share({title:'dIAra | Obras a la vista',url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);set('share-status','Enlace copiado');}else{set('share-status',url.href);}}catch(e){if(e.name!=='AbortError')set('share-status','No se pudo compartir. Copie el enlace de la barra del navegador.');}};
 }
+
+/* V4: la portada muestra la foto real más reciente de la cámara (si no carga, queda la ilustración). */
+document.addEventListener('datosDiaraListos',e=>{
+  const registros=[...((e.detail||{}).registros||[])].filter(r=>Array.isArray(r.fotografias)&&r.fotografias.some(f=>f.usable));
+  const r=registros.sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).pop();
+  if(!r)return;
+  const minutos=h=>{const [hh,mm]=String(h||'0:0').split(':').map(Number);return hh*60+(mm||0);};
+  const foto=r.fotografias.filter(f=>f.usable&&/^https:\/\//.test(f.url||'')).sort((a,b)=>Math.abs(minutos(a.hora)-720)-Math.abs(minutos(b.hora)-720))[0];
+  if(!foto)return;
+  const fig=$('hero-foto'),img=$('hero-foto-img'),arte=document.querySelector('.hero-art');
+  if(!fig||!img)return;
+  const hora=String(foto.hora||'').slice(0,5);
+  img.onload=()=>{fig.hidden=false;arte.querySelectorAll(':scope>svg,:scope>span').forEach(el=>el.setAttribute('hidden',''));arte.removeAttribute('role');arte.removeAttribute('aria-label');};
+  img.onerror=()=>{fig.hidden=true;};
+  img.alt=`Foto de la cámara de la obra del ${dateLabel(r.fecha)} a las ${hora}`;
+  if(foto.invertida)img.classList.add('invertida');
+  $('hero-foto-texto').textContent=`Foto más reciente de la cámara · ${dateLabel(r.fecha)}, ${hora} · Fuente: dIAra (CGR)`;
+  img.src=foto.url;
+});

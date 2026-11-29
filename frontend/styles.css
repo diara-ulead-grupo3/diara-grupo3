@@ -2,3 +2,90 @@
 
 /* V3: navegación compacta, calendario y accesibilidad */
 .ui-icon{width:22px;height:22px;flex:none}.hero{padding:clamp(22px,3vw,34px);grid-template-columns:1.7fr 1fr;gap:12px}.hero h1{font-size:clamp(2rem,3.6vw,3.25rem)}.hero-art svg{max-width:205px}.hero .actions{margin-top:14px}.hero .intro{max-width:62ch;margin-bottom:8px}.hero .secondary{background:transparent;font-weight:650;cursor:pointer}.section-top{margin-top:22px}.stats article{padding:17px;transition:box-shadow .18s,transform .18s}.stats article:hover{box-shadow:0 6px 18px #173f3714;transform:translateY(-2px)}.stats strong{margin:8px 0}.stats p{margin:6px 0}.access-panel{position:absolute;right:4%;top:calc(100% + 8px);width:min(310px,92vw);padding:18px;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px #173f3726;display:grid;gap:9px}.access-panel h2{font-size:1.1em;margin:0 0 4px}.access-panel button[aria-pressed=true]{border:2px solid var(--green);background:#e2f0e8}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;text-transform:capitalize;max-width:580px}.calendar-week,.days.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:580px}.calendar-week span{text-align:center;font-size:.75em;color:var(--muted);font-weight:650}.days.calendar button{padding:5px 1px;min-height:45px;border-radius:9px;font-weight:650}.days.calendar button span{font-size:.72em}.days.calendar .has-data{background:#e2f0e8;color:#145640}.days.calendar .missing{background:#fff8e9;color:#654a16}.days.calendar .unlisted{color:var(--muted);background:transparent;border-color:transparent}.days.calendar button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px}.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.8em;color:var(--muted)}.floating-help{position:fixed;right:24px;bottom:22px;z-index:9;display:flex;align-items:center;gap:8px;background:#12674f;color:white;padding:13px 18px;border-radius:40px;box-shadow:0 5px 18px #173f3733;text-decoration:none}.floating-help:hover{background:#173f37}#share-status{align-self:center;font-size:.8em;overflow-wrap:anywhere}[data-view]:not([hidden]){animation:appear .22s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}body.high-contrast{--ink:#fff;--muted:#f0f0f0;--green:#ffdc70;--bg:#101010;--white:#171717;--line:#aaa;background:#101010;color:white}body.high-contrast :is(.top,.sidebar,.quiet,.stats article,.panel,.module,.day-card,.shortcuts a,.section-top select,.days button,.day-values div,.explain,.notice,.access-panel){background:#171717!important;color:#fff!important;border-color:#aaa}body.high-contrast :is(nav a[aria-current=page],.days.calendar button[aria-pressed=true],.access-panel button[aria-pressed=true]){background:#ffdc70!important;color:#101010!important}body.high-contrast .hero{background:#171717;border:1px solid #aaa}body.high-contrast .floating-help{background:#ffdc70;color:#101010}body.high-contrast .days.calendar .has-data span{color:#ffdc70}body.high-contrast .days.calendar button[aria-pressed=true] span{color:#101010}body.high-contrast .stats article>span,body.high-contrast .stats p{color:white}body.high-contrast .skip{background:#171717;color:white}body.large-text .top{height:auto;min-height:78px}body.large-text .sidebar{overflow-y:auto}@media(max-width:760px){.hero{grid-template-columns:1fr;padding:22px}.hero h1{font-size:2.15rem}.hero-art{display:none}.floating-help{bottom:83px;right:14px;padding:13px}.floating-help span{display:none}.calendar-week,.days.calendar{gap:3px}.days.calendar button{min-height:44px}.day-card{padding:13px}.academic{display:none}.top .quiet{margin-left:auto}body.large-text .top{min-height:68px}body.large-text nav a span{font-size:.55em}.stats strong{font-size:1.25em}}@media(prefers-reduced-motion:reduce){[data-view]:not([hidden]){animation:none}}
+
+/* V4: identidad visual con la paleta de la CGR (propuesta de Luis, 29-nov-2026)
+   Colores tomados de cgr.go.cr: índigo #384A99 (marca), azul #0071E3 (acciones), celeste #3AA3FF,
+   naranja #EA7305, pizarra #364C63, fondos #F5F7FA / #EFF2F7. Tipografías del mismo sitio: Rubik e Inter Tight.
+   Contraste revisado (WCAG AA): blanco sobre índigo 8,0:1; índigo sobre blanco 8,0:1; pizarra sobre fondo 8,3:1;
+   blanco sobre azul 4,7:1. El celeste y el naranja puro no llegan a 4,5:1 con blanco: solo se usan en bordes,
+   iconos y marcas, nunca como fondo de texto. Para volver al estilo anterior basta con borrar este bloque. */
+:root{
+  --cgr-indigo:#384a99;--cgr-indigo-oscuro:#2b3a7a;--cgr-indigo-suave:#eef0f8;--cgr-azul:#0071e3;
+  --cgr-celeste:#3aa3ff;--cgr-naranja:#ea7305;--cgr-naranja-texto:#9a3412;--cgr-naranja-suave:#fff4ea;
+  --ink:#232323;--muted:#364c63;--green:var(--cgr-indigo);--bg:#f5f7fa;--line:#dcdfe2;--accent:var(--cgr-naranja);
+  --radius:12px
+}
+body{font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.02rem}
+h1,h2,h3,.brand,.stats strong,.day-values strong,.shortcuts b{font-family:Rubik,"Inter Tight",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.01em}
+.hero h1,.page-head h1{letter-spacing:-.015em;font-weight:700}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--cgr-naranja)}
+
+/* Encabezado y marca */
+.top{border-bottom:3px solid var(--cgr-indigo)}
+.brand{color:var(--cgr-indigo);letter-spacing:0;font-weight:600}
+.brand small{letter-spacing:.02em;font-family:"Inter Tight",sans-serif;font-weight:500;color:var(--muted);font-size:.44em}
+.logo{background:var(--cgr-indigo);border-radius:8px}
+.academic{background:var(--cgr-naranja-suave);color:var(--cgr-naranja-texto);border-radius:6px;padding:4px 10px;font-weight:600}
+
+/* Etiquetas: sin mayúsculas espaciadas */
+.eyebrow{letter-spacing:0;font-weight:600;font-size:.85em}
+.sidebar .eyebrow{color:var(--muted)}
+
+/* Navegación */
+nav a{border-radius:8px;color:var(--muted)}
+nav a:hover{background:var(--cgr-indigo-suave)}
+nav a[aria-current=page]{background:var(--cgr-indigo-suave);color:var(--cgr-indigo);box-shadow:inset 3px 0 0 var(--cgr-indigo);font-weight:650}
+
+/* Aviso de origen de los datos */
+.notice{background:#eff2f7;border:0;border-left:4px solid var(--cgr-indigo);border-radius:6px;color:var(--ink)}
+
+/* Portada */
+.hero{background:var(--cgr-indigo);border-radius:16px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+.hero .eyebrow{color:#d6dcf5}
+.intro,.hero p{color:#eef0f8}
+.primary,.secondary{border-radius:8px;font-weight:600}
+.primary{background:#fff;color:var(--cgr-indigo)}
+.primary:hover{background:var(--cgr-indigo-suave)}
+.secondary{border-color:#d6dcf5}
+.secondary:hover{background:var(--cgr-indigo-oscuro)}
+.hero-art span{color:#d6dcf5}
+.hero-foto{margin:0;width:100%}
+.hero-foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--cgr-indigo-oscuro);border:1px solid #6b7bc0}
+.hero-foto img.invertida{transform:rotate(180deg)}
+.hero-foto figcaption{font-size:.8em;color:#d6dcf5;margin-top:8px}
+
+/* Tarjetas y paneles */
+.stats article,.panel,.module,.day-card,.shortcuts a{border-radius:var(--radius)}
+.stats article{border-top:3px solid var(--cgr-indigo)}
+.stats article:hover{box-shadow:0 6px 18px #384a9914}
+.stats strong{color:var(--cgr-indigo);font-weight:600}
+.explain{border-left-color:var(--cgr-naranja);background:var(--cgr-naranja-suave);border-radius:0 8px 8px 0}
+.shortcuts a:hover{border-color:var(--cgr-indigo)}
+.shortcuts b,.shortcuts span,summary{color:var(--cgr-indigo)}
+.days button,.section-top select,.quiet{border-radius:8px}
+.days button[aria-pressed=true],.access-panel button[aria-pressed=true]{border-color:var(--cgr-indigo);background:var(--cgr-indigo-suave)}
+.days.calendar .has-data{background:var(--cgr-indigo-suave);color:var(--cgr-indigo)}
+.days.calendar .missing{background:var(--cgr-naranja-suave);color:var(--cgr-naranja-texto)}
+.days.calendar button[aria-pressed=true]{outline-color:var(--cgr-indigo)}
+.day-values div{background:#eff2f7;border-radius:8px}
+.access-panel{border-radius:12px;box-shadow:0 12px 35px #384a9926}
+.floating-help{background:var(--cgr-indigo);box-shadow:0 5px 18px #384a9933}
+.floating-help:hover{background:var(--cgr-indigo-oscuro)}
+footer{border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{display:flex;margin-top:6px}
+  .hero-art>svg,.hero-art>span{display:none}
+  .top{border-bottom-width:2px}
+}
+.hero-art svg g[fill=none]{stroke:#aebbe9}
+.hero-art svg g:not([fill=none]){fill:#ffb46b}
+.calendar-head{text-transform:none}
+.calendar-head :is(h3,strong,span,p)::first-letter{text-transform:uppercase}
+#calendar-month{display:inline-block}
+body.high-contrast :is(.brand,.stats strong,.shortcuts b,.shortcuts span,summary){color:#ffdc70}
+body.high-contrast .brand small{color:#fff}
+body.high-contrast .top{border-bottom-color:#aaa}
+body.high-contrast .stats article{border-top-color:#ffdc70}
+body.high-contrast .primary{background:#ffdc70;color:#101010}
