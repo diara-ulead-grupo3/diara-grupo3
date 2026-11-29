@@ -4,27 +4,110 @@
   {
    "nombre_imagen": "IMG_CAM_01_20260509_080706.jpg",
    "fecha_hora": "2026-05-09 08:07:06",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Manipulador telescopico"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "La resolucion y calidad de imagen no permiten evaluar el EPP con certeza"
+   },
+   "actividad_desarrollada": "Trabajos generales en area interior de la edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Baja"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260509_103256.jpg",
    "fecha_hora": "2026-05-09 10:32:56",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Manipulador telescopico",
+    "Andamio metalico"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la zona visible de la obra."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura",
+   "condiciones_climaticas": {
+    "clima_general": "Parcialmente nublado",
+    "visibilidad": "Buena"
+   },
+   "etapa_constructiva": "Estructura avanzada y montaje de cubierta",
+   "certeza": "Alta"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260509_123726.jpg",
    "fecha_hora": "2026-05-09 12:37:26",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Retroexcavadora",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la escena para evaluar el equipo de proteccion personal."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura avanzada con cerramientos y cubierta metalica instalada, trabajos de acabados pendientes.",
+   "certeza": "Media"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260509_140047.jpg",
    "fecha_hora": "2026-05-09 14:00:47",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Manipulador telescopico",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la escena para evaluar el equipo de proteccion personal."
+   },
+   "actividad_desarrollada": "Trabajos interiores en estructura de edificio con maquinaria y andamios",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Buena"
+   },
+   "etapa_constructiva": "Estructura y obra gris",
+   "certeza": "Alta"
   },
   {
    "nombre_imagen": "IMG_CAM_01_20260509_152411.jpg",
    "fecha_hora": "2026-05-09 15:24:11",
-   "error": "Imagen no analizable: 400 Client Error: Bad Request for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 6,
+   "seguridad_laboral": {
+    "uso_casco": "Parcial",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Se distinguen varios trabajadores abajo pero los detalles de EPP no se aprecian con nitidez."
+   },
+   "actividad_desarrollada": "Trabajos generales en area interior y montaje de estructuras de soporte.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Obra gris y acabados estructurales",
+   "certeza": "Media"
   }
  ],
  "total": 5,

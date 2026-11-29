@@ -1,6 +1,6 @@
 {
  "tipo_datos": "REALES · Fotos de la cámara dIAra (CGR) · Procesamiento: Grupo 3, LEAD University",
- "generado": "2026-11-29T00:57:43+00:00",
+ "generado": "2026-11-29T20:38:56+00:00",
  "obra": {
   "id": "limoncito",
   "nombre": "Escuela Barrio Limoncito",
@@ -12376,10 +12376,10 @@
   },
   {
    "fecha": "2026-05-01",
-   "personas_detectadas": 5,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 6,
+   "maquinaria_detectada": 5,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12421,18 +12421,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 18,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 18 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Estructura metalica de techo",
+    "Grúa móvil",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 18 fotos (hasta 6 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, estructura metalica de techo, grúa móvil, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-02",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 4,
+   "maquinaria_detectada": 4,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12474,18 +12480,23 @@
    "n_fotos": 30,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 14,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Cargador frontal",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos (hasta 4 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, cargador frontal, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-03",
    "personas_detectadas": 4,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "maquinaria_detectada": 5,
+   "casco": "Si",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12527,18 +12538,24 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 9,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 9 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Andamios metalicos",
+    "Cargador frontal",
+    "Carretilla motorizada",
+    "Grúa"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 9 fotos (hasta 4 en una misma foto, según Gemini). Maquinaria visible: andamios, andamios metalicos, cargador frontal, carretilla motorizada, grúa. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-04",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 3,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12580,18 +12597,22 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 15,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 15 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Estructura metalica de cubierta"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 15 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, estructura metalica de cubierta. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-05",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 3,
+   "casco": "Parcial",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12633,18 +12654,22 @@
    "n_fotos": 28,
    "n_fotos_usables": 27,
    "n_fotos_con_personas": 13,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 13 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Camion volteo",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 13 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, camion volteo, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-06",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 2,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 2,
+   "maquinaria_detectada": 5,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12686,18 +12711,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 11,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 11 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Camion",
+    "Cargador frontal",
+    "Estructura metalica de techo"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 11 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, camion, cargador frontal, estructura metalica de techo. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-07",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 2,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12739,18 +12770,21 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 14,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-08",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 2,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 3,
+   "casco": "Parcial",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12792,18 +12826,22 @@
    "n_fotos": 27,
    "n_fotos_usables": 26,
    "n_fotos_con_personas": 10,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 27 fotos; 26 sirvieron para analizar la obra. Se vieron personas en 10 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 27 fotos; 26 sirvieron para analizar la obra. Se vieron personas en 10 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-09",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 6,
+   "maquinaria_detectada": 4,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -12845,16 +12883,21 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio metalico",
+    "Andamios",
+    "Manipulador telescopico",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 6 en una misma foto, según Gemini). Maquinaria visible: andamio metalico, andamios, manipulador telescopico, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-10",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 1,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -12898,17 +12941,19 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 5,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-11",
-   "personas_detectadas": 7,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 2,
+   "casco": "Si",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
    "fotografias": [
@@ -12951,18 +12996,21 @@
    "n_fotos": 29,
    "n_fotos_usables": 27,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 27 sirvieron para analizar la obra. No sirvieron: 1 con el archivo dañado. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 27 sirvieron para analizar la obra. No sirvieron: 1 con el archivo dañado. Se vieron personas en 8 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-12",
    "personas_detectadas": 3,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "maquinaria_detectada": 4,
+   "casco": "Parcial",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13004,18 +13052,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Andamios metalicos",
+    "Estructura metalica de cubierta",
+    "Hormigonera"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, andamios metalicos, estructura metalica de cubierta, hormigonera. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-13",
    "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "maquinaria_detectada": 5,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13057,17 +13110,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 15,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 15 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Camion",
+    "Camion pequeño",
+    "Estructura metalica de techo",
+    "Hormigonera"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 15 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, camion, camion pequeño, estructura metalica de techo, hormigonera. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-14",
-   "personas_detectadas": 5,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 5,
+   "casco": "Parcial",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
    "fotografias": [
@@ -13110,18 +13169,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 13,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 13 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Betonera",
+    "Estructura metalica de techo",
+    "Hormigonera",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 13 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, betonera, estructura metalica de techo, hormigonera, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-15",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 2,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13163,16 +13228,19 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 11,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 11 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 11 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-16",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 3,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -13216,17 +13284,21 @@
    "n_fotos": 30,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 14,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Manipulador telescopico",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, manipulador telescopico, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-17",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 5,
+   "casco": "Si",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
    "fotografias": [
@@ -13269,16 +13341,22 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Minicargador",
+    "Montacargas",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, minicargador, montacargas, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-18",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 3,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -13322,18 +13400,22 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-19",
-   "personas_detectadas": 5,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13375,18 +13457,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 13,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 13 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Estructura metalica de techo",
+    "Retroescavadora",
+    "Torre metalica"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 13 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, estructura metalica de techo, retroescavadora, torre metalica. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-20",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 2,
+   "maquinaria_detectada": 5,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13428,18 +13515,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 11,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 11 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio metalico",
+    "Andamios",
+    "Equipamiento menor",
+    "Equipos menores",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 11 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamio metalico, andamios, equipamiento menor, equipos menores, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-21",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 2,
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 5,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13481,18 +13574,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 10,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. No sirvieron: 1 con el archivo dañado. Se vieron personas en 10 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Cargador frontal",
+    "Estructura metalica",
+    "Estructura metalica de techo"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. No sirvieron: 1 con el archivo dañado. Se vieron personas en 10 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, cargador frontal, estructura metalica, estructura metalica de techo. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-22",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 2,
+   "personas_detectadas": 2,
+   "maquinaria_detectada": 5,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13534,16 +13633,22 @@
    "n_fotos": 30,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio metalico",
+    "Andamios",
+    "Andamios metalicos",
+    "Estructura metalica de techo",
+    "Minicargador"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamio metalico, andamios, andamios metalicos, estructura metalica de techo, minicargador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-23",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 7,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -13579,16 +13684,24 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 3,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Grua movil",
+    "Grua pequena",
+    "Grua telescopica",
+    "Montacargas",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, grua movil, grua pequena, grua telescopica. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-24",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -13616,18 +13729,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 2,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 2 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Estructura metalica",
+    "Grua movil",
+    "Grua pequena"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 2 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios, estructura metalica, grua movil, grua pequena. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-25",
    "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "maquinaria_detectada": 4,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13669,18 +13787,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Equipos menores",
+    "Generador electrico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, equipos menores, generador electrico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-26",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 2,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 4,
+   "maquinaria_detectada": 5,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13722,18 +13845,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 10,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 10 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Grua movil",
+    "Manipulador telescopico",
+    "Minicargador"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 10 fotos (hasta 4 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, grua movil, manipulador telescopico, minicargador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-27",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 5,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13775,18 +13904,24 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 7,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 7 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Estructura metalica",
+    "Estructura metalica de techo",
+    "Minicargador",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 7 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, estructura metalica, estructura metalica de techo, minicargador, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-28",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 2,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 5,
+   "maquinaria_detectada": 5,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -13828,16 +13963,22 @@
    "n_fotos": 27,
    "n_fotos_usables": 27,
    "n_fotos_con_personas": 13,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 13 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Estructura metalica de techo",
+    "Generador electrico",
+    "Retroexcavadora",
+    "Vehiculo liviano"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 13 fotos (hasta 5 en una misma foto, según Gemini). Maquinaria visible: andamios, estructura metalica de techo, generador electrico, retroexcavadora, vehiculo liviano. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-29",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -13881,17 +14022,22 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 7,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 7 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Cargador frontal",
+    "Manipulador telescopico",
+    "Minicargador"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 7 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamio, cargador frontal, manipulador telescopico, minicargador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-30",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
+   "personas_detectadas": 2,
+   "maquinaria_detectada": 6,
+   "casco": "Si",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
    "fotografias": [
@@ -13934,17 +14080,24 @@
    "n_fotos": 24,
    "n_fotos_usables": 24,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 24 fotos; 24 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamio metalico",
+    "Andamios",
+    "Generador",
+    "Grua telescopica",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 24 fotos; 24 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamio, andamio metalico, andamios, generador, grua telescopica. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-05-31",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
+   "personas_detectadas": 2,
+   "maquinaria_detectada": 3,
+   "casco": "Si",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
    "fotografias": [
@@ -13971,18 +14124,22 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 2,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 2 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Generador"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 2 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, generador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-01",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 6,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14024,18 +14181,25 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 5,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Cargador frontal",
+    "Generador",
+    "Generador electrico",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, cargador frontal, generador, generador electrico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-02",
    "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "maquinaria_detectada": 6,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14077,16 +14241,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 6,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 6 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamio metalico",
+    "Andamios",
+    "Estructura metalica de techo",
+    "Generador electrico",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 6 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamio, andamio metalico, andamios, estructura metalica de techo, generador electrico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-03",
    "personas_detectadas": 1,
-   "maquinaria_detectada": 1,
+   "maquinaria_detectada": 6,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -14130,18 +14301,25 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 4,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 4 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Cargador frontal",
+    "Carretilla",
+    "Generador",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 4 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, cargador frontal, carretilla, generador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-04",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 2,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 6,
+   "casco": "Si",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14183,18 +14361,25 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Cargador frontal",
+    "Generador",
+    "Generador o equipo menor",
+    "Minicargador"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, cargador frontal, generador, generador o equipo menor. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-05",
    "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14236,16 +14421,21 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 5,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Generador",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, generador, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-06",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 3,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -14289,16 +14479,20 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 5,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 5 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 5 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-07",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 1,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -14326,18 +14520,20 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 2,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 2 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 2 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-08",
    "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
+   "maquinaria_detectada": 5,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14379,18 +14575,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 5,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Cargador frontal",
+    "Manipulador telescopico",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, cargador frontal, manipulador telescopico, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-09",
    "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
+   "maquinaria_detectada": 2,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14432,18 +14634,21 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 9,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-10",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 2,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 6,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14485,15 +14690,22 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Camion pequeo",
+    "Cargador frontal",
+    "Generador electrico",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 8 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, camion pequeo, cargador frontal, generador electrico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-11",
-   "personas_detectadas": 2,
+   "personas_detectadas": 1,
    "maquinaria_detectada": 2,
    "casco": "No determinable",
    "chaleco": "No determinable",
@@ -14530,18 +14742,21 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 3,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-12",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 4,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14583,18 +14798,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 9,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Camion",
+    "Cargador frontal"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, camion, cargador frontal. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-13",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 5,
+   "maquinaria_detectada": 6,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14636,18 +14856,25 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 6,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 6 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamio metalico",
+    "Andamios",
+    "Grua pequena o montacargas",
+    "Minicargador",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 6 fotos (hasta 5 en una misma foto, según Gemini). Maquinaria visible: andamio, andamio metalico, andamios, grua pequena o montacargas, minicargador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-14",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 0,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 5,
+   "casco": "Si",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14689,18 +14916,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 6,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 6 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Cargador frontal",
+    "Generador electrico",
+    "Minicargador"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 6 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, cargador frontal, generador electrico, minicargador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-15",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 3,
+   "casco": "Si",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14742,18 +14975,22 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 9,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Grúa pequeña"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, grúa pequeña. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-16",
    "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
+   "maquinaria_detectada": 6,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Si",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14795,18 +15032,25 @@
    "n_fotos": 29,
    "n_fotos_usables": 27,
    "n_fotos_con_personas": 8,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 27 sirvieron para analizar la obra. No sirvieron: 2 borrosas (lente empañado o sucio). Se vieron personas en 8 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Camioneta",
+    "Manipulador telescopico",
+    "Retroexcavadora",
+    "Vehiculo liviano"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 27 sirvieron para analizar la obra. No sirvieron: 2 borrosas (lente empañado o sucio). Se vieron personas en 8 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamio, andamios, camioneta, manipulador telescopico, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-17",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 2,
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 5,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14848,18 +15092,24 @@
    "n_fotos": 27,
    "n_fotos_usables": 27,
    "n_fotos_con_personas": 4,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 4 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Camion",
+    "Camioneta",
+    "Cargador frontal",
+    "Manipulador telescopico"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 4 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, camion, camioneta, cargador frontal, manipulador telescopico. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-18",
-   "personas_detectadas": 4,
-   "maquinaria_detectada": 2,
+   "personas_detectadas": 5,
+   "maquinaria_detectada": 3,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -14901,16 +15151,20 @@
    "n_fotos": 27,
    "n_fotos_usables": 27,
    "n_fotos_con_personas": 4,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 4 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 4 fotos (hasta 5 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-19",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -14946,16 +15200,21 @@
    "n_fotos": 30,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 3,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 3 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Andamios metalicos",
+    "Maquinaria menor",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 30 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 3 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, andamios metalicos, maquinaria menor, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-20",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -14991,16 +15250,21 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 3,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Minicargador",
+    "Montacargas",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios, minicargador, montacargas, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-21",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -15036,18 +15300,23 @@
    "n_fotos": 27,
    "n_fotos_usables": 27,
    "n_fotos_con_personas": 3,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 3 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Montacargas",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 27 fotos; 27 sirvieron para analizar la obra. Se vieron personas en 3 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, montacargas, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-22",
    "personas_detectadas": 1,
-   "maquinaria_detectada": 1,
+   "maquinaria_detectada": 3,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -15073,18 +15342,22 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 2,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 2 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Manipulador telescopico",
+    "Maquinaria menor"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 2 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, manipulador telescopico, maquinaria menor. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-23",
    "personas_detectadas": 2,
-   "maquinaria_detectada": 1,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -15126,16 +15399,21 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 5,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal",
+    "Maquinaria menor",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 5 fotos (hasta 2 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal, maquinaria menor, retroexcavadora. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-24",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 1,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -15171,18 +15449,20 @@
    "n_fotos": 28,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 3,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 28 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-25",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 3,
+   "maquinaria_detectada": 5,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -15216,16 +15496,22 @@
    "n_fotos": 29,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 3,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Equipos menores",
+    "Generador o equipo menor",
+    "Maquinaria menor",
+    "Minicargador"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 3 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, equipos menores, generador o equipo menor, maquinaria menor, minicargador. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-26",
    "personas_detectadas": 0,
-   "maquinaria_detectada": 0,
+   "maquinaria_detectada": 5,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -15269,16 +15555,22 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 0,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. No se vieron personas trabajando en las fotos de ese día; eso no significa necesariamente que la obra esté detenida.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Andamios metalicos",
+    "Excavadora",
+    "Minicargador",
+    "Plataforma elevadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. No se vieron personas trabajando en las fotos de ese día; eso no significa necesariamente que la obra esté detenida. Maquinaria visible: andamios, andamios metalicos, excavadora, minicargador, plataforma elevadora.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-27",
    "personas_detectadas": 0,
-   "maquinaria_detectada": 0,
+   "maquinaria_detectada": 7,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -15322,16 +15614,24 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 0,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. No se vieron personas trabajando en las fotos de ese día; eso no significa necesariamente que la obra esté detenida.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamio",
+    "Andamios",
+    "Equipo menor",
+    "Grua",
+    "Grua articulada",
+    "Grua pequena o excavadora",
+    "Plataforma elevadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. No se vieron personas trabajando en las fotos de ese día; eso no significa necesariamente que la obra esté detenida. Maquinaria visible: andamio, andamios, equipo menor, grua, grua articulada.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-28",
-   "personas_detectadas": 1,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -15351,18 +15651,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 1,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. No se vieron personas trabajando en las fotos de ese día; eso no significa necesariamente que la obra esté detenida.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Grua pequeña",
+    "Grua pequeña o brazo hidraulico",
+    "Grua telescopica"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. No se vieron personas trabajando en las fotos de ese día; eso no significa necesariamente que la obra esté detenida. Maquinaria visible: andamios, grua pequeña, grua pequeña o brazo hidraulico, grua telescopica.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-29",
    "personas_detectadas": 3,
-   "maquinaria_detectada": 2,
-   "casco": "No determinable",
-   "chaleco": "No determinable",
+   "maquinaria_detectada": 6,
+   "casco": "Parcial",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -15404,16 +15709,23 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 14,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Grua",
+    "Grua movil",
+    "Grua pequena",
+    "Pluma de levante",
+    "Retroexcavadora"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 14 fotos (hasta 3 en una misma foto, según Gemini). Maquinaria visible: andamios, grua, grua movil, grua pequena, pluma de levante. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-06-30",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 0,
+   "maquinaria_detectada": 4,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -15457,16 +15769,21 @@
    "n_fotos": 29,
    "n_fotos_usables": 29,
    "n_fotos_con_personas": 9,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Andamios metalicos",
+    "Camion mixer",
+    "Manlift"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 29 sirvieron para analizar la obra. Se vieron personas en 9 fotos (hasta 0 en una misma foto, según Gemini). Maquinaria visible: andamios, andamios metalicos, camion mixer, manlift. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-07-01",
-   "personas_detectadas": 2,
-   "maquinaria_detectada": 0,
+   "personas_detectadas": 1,
+   "maquinaria_detectada": 2,
    "casco": "No determinable",
    "chaleco": "No determinable",
    "estado_datos": "disponible",
@@ -15510,18 +15827,21 @@
    "n_fotos": 29,
    "n_fotos_usables": 28,
    "n_fotos_con_personas": 7,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 7 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Cargador frontal"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 29 fotos; 28 sirvieron para analizar la obra. Se vieron personas en 7 fotos (hasta 1 en una misma foto, según Gemini). Maquinaria visible: andamios, cargador frontal. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   },
   {
    "fecha": "2026-07-02",
-   "personas_detectadas": 3,
-   "maquinaria_detectada": 1,
+   "personas_detectadas": 7,
+   "maquinaria_detectada": 2,
    "casco": "No determinable",
-   "chaleco": "No determinable",
+   "chaleco": "Parcial",
    "estado_datos": "disponible",
    "fotografias": [
     {
@@ -15563,10 +15883,13 @@
    "n_fotos": 23,
    "n_fotos_usables": 23,
    "n_fotos_con_personas": 4,
-   "fuente_personas": "Modelo abierto YOLO11s (cuenta menos personas que Gemini)",
-   "maquinaria_lista": [],
-   "lluvia_observada": null,
-   "resumen_dia": "La cámara tomó 23 fotos; 23 sirvieron para analizar la obra. Se vieron personas en 4 fotos. Esto indica presencia de trabajo, no avance de la obra.",
+   "fuente_personas": "Gemini (Grupo 3, gemini-3.5-flash-lite)",
+   "maquinaria_lista": [
+    "Andamios",
+    "Grua telescopica"
+   ],
+   "lluvia_observada": false,
+   "resumen_dia": "La cámara tomó 23 fotos; 23 sirvieron para analizar la obra. Se vieron personas en 4 fotos (hasta 7 en una misma foto, según Gemini). Maquinaria visible: andamios, grua telescopica. Esto indica presencia de trabajo, no avance de la obra.",
    "resumen_gemini_cgr": null
   }
  ]

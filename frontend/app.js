@@ -5,8 +5,92 @@ const dateLabel=value=>{if(!value)return 'No disponible';const d=new Date(`${Str
 const available=r=>r.estado_datos==='disponible';
 let records=[];
 function showPage(){const requested=location.hash.slice(1)||'inicio';const page=requested==='obra'?'inicio':requested;const valid=['inicio','actividad','seguridad','galeria','chatbot','transparencia'].includes(page)?page:'inicio';document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==valid);document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===valid)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});window.scrollTo(0,0);document.dispatchEvent(new CustomEvent('diaraVistaActiva',{detail:valid}));}
-function showDay(index){const r=records[index];if(!r)return;$('fecha-selector').value=String(index);selectedIndex=index;const parts=String(r.fecha).split('-').map(Number);if(parts.length===3&&parts.every(Number.isFinite))month=new Date(parts[0],parts[1]-1,1,12);renderCalendar();const target=$('day-detail');target.replaceChildren();const h=document.createElement('h3');h.textContent=dateLabel(r.fecha);target.append(h);const p=document.createElement('p');p.textContent=available(r)?'Registro disponible. Los valores corresponden a detecciones de la fuente.':'Sin datos disponibles. No se puede determinar la actividad de ese día.';target.append(p);if(available(r)){const grid=document.createElement('div');grid.className='day-values';for(const [label,value] of [['Personas detectadas',r.personas_detectadas],['Maquinaria detectada',r.maquinaria_detectada]]){const box=document.createElement('div'),strong=document.createElement('strong');strong.textContent=value??'No disponible';box.append(label,strong);grid.append(box);}target.append(grid);}document.dispatchEvent(new CustomEvent('diaraFechaSeleccionada',{detail:r}));}
-function mostrarInformacionObra(datos){const obra=datos.obra??{};records=[...(datos.registros??[])].sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));set('nombre-obra',obra.nombre);set('ubicacion-obra',obra.ubicacion);set('ultima-actualizacion',`Último registro informado: ${dateLabel(obra.ultima_actualizacion)}`);set('aviso-datos',/simulad/i.test(datos.tipo_datos??'')?'Modo demostración · Los datos son simulados, no mediciones reales.':datos.tipo_datos??'Fuente de datos no identificada');set('fuente-datos',datos.tipo_datos??'Fuente no identificada');const count=records.filter(available).length;set('estado-actividad',count?'Con registros':'Sin registros disponibles');set('avance-contractual',obra.avance_contractual??'No disponible');set('total-registros',new Set(records.filter(available).map(r=>r.fecha)).size);set('dias-sin-datos',new Set(records.filter(r=>r.estado_datos==='sin datos').map(r=>r.fecha)).size);const info=$('info-obra');info.replaceChildren();for(const [label,value] of [['Nombre',obra.nombre],['Ubicación',obra.ubicacion],['Institución responsable',obra.institucion_responsable],['Avance contractual',obra.avance_contractual],['Fuente',datos.tipo_datos]]){const p=document.createElement('p');const b=document.createElement('strong');b.textContent=label+': ';p.append(b,String(value??'Información no disponible'));info.append(p);}const select=$('fecha-selector'),timeline=$('mini-timeline');select.replaceChildren();timeline.replaceChildren();records.forEach((r,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=dateLabel(r.fecha);select.append(option);});select.disabled=!records.length;if(records.length)showDay(records.length-1);else {set('day-detail','No hay registros disponibles.');renderCalendar();}}
+// Resumen ciudadano: clasificaciones diarias del JSON, no avance contractual.
+function actualizarResumen(obra) {
+    const dias = [...new Map(records.filter(r => r.fecha).map(r => [r.fecha, r])).values()];
+    const contar = estado => dias.filter(r => r.estado_dia === estado).length;
+    const actividad = contar('con_actividad');
+    const bajaCalidad = contar('con_actividad_baja_calidad');
+    const sinActividadVisible = contar('sin_actividad_visible');
+    const noSePuedeSaber = contar('no_se_puede_saber');
+    const sinFotos = contar('sin_datos');
+    const utiles = actividad + bajaCalidad + sinActividadVisible;
+    const faltantes = noSePuedeSaber + sinFotos;
+    const sinClasificar = dias.length - utiles - faltantes;
+    const numero = n => new Intl.NumberFormat('es-CR').format(n);
+
+    set('estado-actividad', dias.length > sinClasificar ? numero(actividad + bajaCalidad) : 'No disponible');
+    set('actividad-contexto', `${numero(actividad)} con actividad y ${numero(bajaCalidad)} con fotos de baja calidad.`);
+    set('avance-contractual', obra.avance_contractual ?? 'No disponible');
+    set('total-registros', dias.length > sinClasificar ? numero(utiles) : 'No disponible');
+    set('registros-contexto', `${numero(utiles)} de ${numero(dias.length)} días listados; incluye ${numero(sinActividadVisible)} sin actividad visible.`);
+    set('dias-sin-datos', dias.length > sinClasificar ? numero(faltantes) : 'No disponible');
+    set('faltantes-contexto', `${numero(noSePuedeSaber)} sin conclusión y ${numero(sinFotos)} sin fotos. No implica inactividad.${sinClasificar ? ` ${numero(sinClasificar)} sin clasificación.` : ''}`);
+}
+
+function showDay(index) {
+    const r = records[index];
+    if (!r) return;
+    $('fecha-selector').value = String(index);
+    selectedIndex = index;
+    const parts = String(r.fecha).split('-').map(Number);
+    if (parts.length === 3 && parts.every(Number.isFinite)) {
+        month = new Date(parts[0], parts[1] - 1, 1, 12);
+    }
+    renderCalendar();
+    const target = $('day-detail');
+    target.replaceChildren();
+    const add = (tag, value) => {
+        const element = document.createElement(tag);
+        element.textContent = value;
+        target.append(element);
+        return element;
+    };
+    const estados = {
+        con_actividad: 'Con actividad',
+        con_actividad_baja_calidad: 'Con actividad (fotos de baja calidad)',
+        sin_actividad_visible: 'Sin actividad visible',
+        no_se_puede_saber: 'No se puede saber',
+        sin_datos: 'Sin datos (sin fotos)'
+    };
+    add('h3', dateLabel(r.fecha));
+    const estado = add('p', 'Estado del día: ' + (estados[r.estado_dia] ?? 'Sin clasificación disponible'));
+    estado.style.fontWeight = '700';
+    add('p', r.resumen_dia || 'No hay un resumen diario disponible.');
+    const grid = document.createElement('div');
+    grid.className = 'day-values';
+    const valores = [
+        ['Fotos capturadas', r.n_fotos],
+        ['Fotos aptas para análisis', r.n_fotos_usables]
+    ];
+    if (['con_actividad', 'con_actividad_baja_calidad', 'sin_actividad_visible'].includes(r.estado_dia)) {
+        valores.push(['Personas detectadas (valor informado)', r.personas_detectadas]);
+        valores.push(['Maquinaria detectada (valor informado)', r.maquinaria_detectada]);
+    }
+    for (const [label, value] of valores) {
+        const box = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = value ?? 'No disponible';
+        box.append(label, strong);
+        grid.append(box);
+    }
+    target.append(grid);
+    if (r.estado_dia === 'no_se_puede_saber') {
+        add('p', 'La calidad de la evidencia no permite concluir si hubo trabajo. Por eso no se presentan conteos de actividad.');
+    } else if (r.estado_dia === 'sin_datos') {
+        add('p', 'La falta de fotografías no demuestra que la obra estuvo detenida.');
+    } else if (r.estado_dia === 'con_actividad_baja_calidad') {
+        add('p', 'Se observaron señales de actividad, pero la baja calidad de las imágenes limita su interpretación.');
+    } else if (r.estado_dia === 'sin_actividad_visible') {
+        add('p', 'No se identificó actividad laboral visible según la clasificación diaria. Puede haber detecciones aisladas; esto no demuestra una paralización.');
+    }
+    if (r.fuente_personas && ['con_actividad', 'con_actividad_baja_calidad', 'sin_actividad_visible'].includes(r.estado_dia)) {
+        add('p', 'Fuente del conteo de personas: ' + r.fuente_personas).className = 'muted';
+    }
+    add('p', 'La cámara registra solo una parte de la jornada. La actividad observada no equivale al avance contractual.').className = 'muted';
+    document.dispatchEvent(new CustomEvent('diaraFechaSeleccionada', { detail: r }));
+}
+function mostrarInformacionObra(datos){const obra=datos.obra??{};records=[...(datos.registros??[])].sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));set('nombre-obra',obra.nombre);set('ubicacion-obra',obra.ubicacion);set('ultima-actualizacion',`Último registro informado: ${dateLabel(obra.ultima_actualizacion)}`);set('aviso-datos',/simulad/i.test(datos.tipo_datos??'')?'Modo demostración · Los datos son simulados, no mediciones reales.':datos.tipo_datos??'Fuente de datos no identificada');set('fuente-datos',datos.tipo_datos??'Fuente no identificada');actualizarResumen(obra);const info=$('info-obra');info.replaceChildren();for(const [label,value] of [['Nombre',obra.nombre],['Ubicación',obra.ubicacion],['Institución responsable',obra.institucion_responsable],['Avance contractual',obra.avance_contractual],['Fuente',datos.tipo_datos]]){const p=document.createElement('p');const b=document.createElement('strong');b.textContent=label+': ';p.append(b,String(value??'Información no disponible'));info.append(p);}const select=$('fecha-selector'),timeline=$('mini-timeline');select.replaceChildren();timeline.replaceChildren();records.forEach((r,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=dateLabel(r.fecha);select.append(option);});select.disabled=!records.length;if(records.length)showDay(records.length-1);else {set('day-detail','No hay registros disponibles.');renderCalendar();}}
 async function cargarDatos(){try{const response=await fetch('../data/datos_limoncito.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const datos=await response.json();window.datosDiara=datos;mostrarInformacionObra(datos);document.dispatchEvent(new CustomEvent('datosDiaraListos',{detail:datos}));}catch(error){console.error(error);set('aviso-datos','No fue posible cargar los datos. Verifique el servidor y el archivo JSON.');set('day-detail','Información no disponible.');$('fecha-selector').disabled=true;renderCalendar();const retry=document.createElement('button');retry.className='quiet';retry.textContent='Volver a intentar';retry.onclick=cargarDatos;$('aviso-datos').append(' ',retry);}}
 function init(){showPage();window.addEventListener('hashchange',showPage);$('fecha-selector').addEventListener('change',e=>showDay(Number(e.target.value)));initExtras();cargarDatos();}document.addEventListener('DOMContentLoaded',init);
 
@@ -41,3 +125,22 @@ function initExtras(){
  for(const [id,delta] of [['prev-month',-1],['next-month',1]])$(id).onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+delta,1,12);renderCalendar();};
  $('share').onclick=async()=>{const url=new URL(location.href);url.hash='inicio';try{if(navigator.share){await navigator.share({title:'dIAra | Obras a la vista',url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);set('share-status','Enlace copiado');}else{set('share-status',url.href);}}catch(e){if(e.name!=='AbortError')set('share-status','No se pudo compartir. Copie el enlace de la barra del navegador.');}};
 }
+
+/* V4: la portada muestra la foto real más reciente de la cámara (si no carga, queda la ilustración). */
+document.addEventListener('datosDiaraListos',e=>{
+  const registros=[...((e.detail||{}).registros||[])].filter(r=>Array.isArray(r.fotografias)&&r.fotografias.some(f=>f.usable));
+  const r=registros.sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).pop();
+  if(!r)return;
+  const minutos=h=>{const [hh,mm]=String(h||'0:0').split(':').map(Number);return hh*60+(mm||0);};
+  const foto=r.fotografias.filter(f=>f.usable&&/^https:\/\//.test(f.url||'')).sort((a,b)=>Math.abs(minutos(a.hora)-720)-Math.abs(minutos(b.hora)-720))[0];
+  if(!foto)return;
+  const fig=$('hero-foto'),img=$('hero-foto-img'),arte=document.querySelector('.hero-art');
+  if(!fig||!img)return;
+  const hora=String(foto.hora||'').slice(0,5);
+  img.onload=()=>{fig.hidden=false;arte.querySelectorAll(':scope>svg,:scope>span').forEach(el=>el.setAttribute('hidden',''));arte.removeAttribute('role');arte.removeAttribute('aria-label');};
+  img.onerror=()=>{fig.hidden=true;};
+  img.alt=`Foto de la cámara de la obra del ${dateLabel(r.fecha)} a las ${hora}`;
+  if(foto.invertida)img.classList.add('invertida');
+  $('hero-foto-texto').textContent=`Foto más reciente de la cámara · ${dateLabel(r.fecha)}, ${hora} · Fuente: dIAra (CGR)`;
+  img.src=foto.url;
+});

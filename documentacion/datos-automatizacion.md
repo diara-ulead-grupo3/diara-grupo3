@@ -23,7 +23,7 @@ pip install -r scripts/requirements.txt
 bash scripts/actualizar.sh          # corre los 7 pasos; cada uno procesa solo lo nuevo
 ```
 
-En GitHub corre solo con el workflow `.github/workflows/datos-limoncito.yml`: a mano, al cambiar los scripts y todos los días a las 6:15 a. m. (hora de Costa Rica). La programación diaria funciona cuando el workflow está en la rama principal. La clave de Gemini se guarda como secreto del repositorio (`GEMINI_API_KEY`) y **nunca** va en el código.
+En GitHub corre solo con el workflow `.github/workflows/datos-limoncito.yml`: a mano, al cambiar los scripts y tres veces al día: 2:40 a. m. (recién renovada la cuota gratuita de Gemini), 6:15 a. m. y 2:40 p. m. (hora de Costa Rica). Como es incremental, repetirlo no duplica nada y sirve de respaldo si GitHub se salta una corrida programada. La programación diaria funciona cuando el workflow está en la rama principal. La clave de Gemini se guarda como secreto del repositorio (`GEMINI_API_KEY`) y **nunca** va en el código.
 
 ## 3. Proceso
 
@@ -90,10 +90,27 @@ Comparación en las 237 fotos usables que también analizó Gemini (CGR). Primer
 | Fotos con personas detectadas | 68 % de las que Gemini marca con personas | Referencia |
 | Personas contadas | 322 (menos de la mitad) | 681 |
 | Estado del día (regla de 2 fotos, solo con la muestra de 5 fotos) | Coincide en 40 de 47 días (85 %) | Referencia |
-| Costo | US$0; 0,22 s por foto en una laptop y 0,86 s en el servidor gratuito de GitHub | Gemini 3.5 Flash-Lite: US$0,30 por millón de tokens de entrada y US$2,50 por millón de salida, razonamiento incluido (precio estándar consultado el 28-nov-2026). Medido el 28-nov-2026 en 47 fotos: 1.388 tokens de entrada y 194 de salida por foto, en promedio, o sea **US$0,0009 por foto**: US$0,005 por día con la muestra de 5 fotos y ≈ US$0,02 por día si se mandaran todas (≈ 22 por día). Detalle en `gemini_uso_tokens.csv` |
+| Costo | US$0; 0,22 s por foto en una laptop y 0,86 s en el servidor gratuito de GitHub | Gemini 3.5 Flash-Lite: US$0,30 por millón de tokens de entrada y US$2,50 por millón de salida, razonamiento incluido (precio estándar consultado el 28-nov-2026). Medido en la muestra completa (380 fotos, 29-nov-2026): 1.388 tokens de entrada y 190 de salida por foto, en promedio, o sea **US$0,0009 por foto y US$0,34 la muestra completa**: US$0,005 por día con la muestra de 5 fotos y ≈ US$0,02 por día si se mandaran todas (≈ 22 por día). Detalle en `gemini_uso_tokens.csv` |
 | Qué ve | Personas y camiones | Personas, maquinaria, casco, chaleco, arnés, clima, etapa |
 
 **Con el lente empañado:** en 145 fotos borrosas de la muestra, Gemini dijo "0 trabajadores" en 114, no pudo analizar 18 y vio personas en 13. obrapublica.info muestra esos días como 0 trabajadores, aunque en realidad no se puede saber.
+
+### Validación contra un conteo humano (29-nov-2026)
+
+Para saber cuál modelo acierta, una persona del grupo contó a mano las personas en 60 fotos, sin ver lo que dijeron los modelos (página de conteo ciego). Las fotos se eligieron al azar entre los días que analizó la CGR (ene–abr 2026): 45 usables, repartidas en partes iguales entre fotos donde Gemini vio 0, de 1 a 4 y 5 o más personas, y 15 borrosas de enero. Detalle foto por foto en `data/limoncito/conteo_humano.csv`.
+
+| | Conteo humano | Gemini (análisis de la CGR) | YOLO11s (abierto) |
+|---|---|---|---|
+| Personas en las 60 fotos | 138 | 143 | 61 |
+| Error promedio por foto | — | 0,95 | 1,52 (subcuenta 1,3 por foto) |
+| Número exacto | — | 28 de 60 | 27 de 60 |
+| Con margen de ±1 persona | — | 44 de 60 | 38 de 60 |
+| Acierta si hay o no personas | — | 50 de 60 (83 %) | 47 de 60 (78 %) |
+
+- Gemini cuenta casi igual que una persona: 4 % más en el total, con errores hacia los dos lados. YOLO cuenta menos de la mitad, sobre todo con mucha gente o personas lejanas (en una foto con 12 personas vio 2).
+- Para decidir si hubo gente, los dos modelos rinden parecido (8 de cada 10 fotos). Esto respalda el esquema híbrido: el modelo abierto, gratis, decide el estado del día; Gemini se usa cuando importa cuántas personas hay.
+- En 12 de las 15 fotos borrosas la persona tampoco pudo ver nada: esas fotos no sirven ni para contar a mano ni para los modelos.
+- Límites: contó una sola persona (falta medir el acuerdo entre dos personas) y el Gemini de esta comparación es el análisis publicado por la CGR, porque nuestra muestra con Gemini 3.5 Flash-Lite es de abr–jul. En esa muestra (380 fotos), Gemini 3.5 Flash-Lite y YOLO coinciden en si hay o no personas en el 76 % de las fotos y Gemini ve más gente (0,89 contra 0,61 personas por foto en promedio), el mismo patrón que en esta validación.
 
 **Conclusión:** esquema híbrido.
 1. El control de calidad clásico filtra gratis (el 38 % de las fotos no sirve).
