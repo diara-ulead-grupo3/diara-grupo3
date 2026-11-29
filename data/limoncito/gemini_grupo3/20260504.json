@@ -1,0 +1,111 @@
+{
+ "fecha": "20260504",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260504_081252.jpg",
+   "fecha_hora": "2026-05-04 08:12:52",
+   "maquinaria": [
+    "Andamio"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura",
+   "condiciones_climaticas": {
+    "clima_general": "Despejado",
+    "visibilidad": "Buena"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260504_103759.jpg",
+   "fecha_hora": "2026-05-04 10:37:59",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen debido a la distancia y la calidad de la toma."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "Parcialmente nublado",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260504_124254.jpg",
+   "fecha_hora": "2026-05-04 12:42:54",
+   "maquinaria": [],
+   "personas_trabajadoras": 2,
+   "seguridad_laboral": {
+    "uso_casco": "Si",
+    "uso_chaleco": "Si",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "Personal visible en planta baja con equipo basico de proteccion"
+   },
+   "actividad_desarrollada": "Trabajos generales en area interior de la edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados grises",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260504_140614.jpg",
+   "fecha_hora": "2026-05-04 14:06:14",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Baja resolucion y sobreexposicion lumínica impiden apreciar detalles de EPP."
+   },
+   "actividad_desarrollada": "Trabajos generales en estructura de edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260504_152930.jpg",
+   "fecha_hora": "2026-05-04 15:29:30",
+   "maquinaria": [
+    "Andamios",
+    "Estructura metalica de cubierta"
+   ],
+   "personas_trabajadoras": 3,
+   "seguridad_laboral": {
+    "uso_casco": "Si",
+    "uso_chaleco": "Si",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Se observan cascos amarillos, pero la resolucion de la imagen impide evaluar arneses con claridad"
+   },
+   "actividad_desarrollada": "Trabajos generales en estructura de edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "Parcialmente nublado",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

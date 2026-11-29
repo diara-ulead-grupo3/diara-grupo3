@@ -1,0 +1,115 @@
+{
+ "fecha": "20260614",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260614_082212.jpg",
+   "fecha_hora": "2026-06-14 08:22:12",
+   "maquinaria": [
+    "Andamio"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas claramente debido a la resolucion de la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260614_104755.jpg",
+   "fecha_hora": "2026-06-14 10:47:55",
+   "maquinaria": [
+    "Andamios",
+    "Generador electrico"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "Si",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "Baja visibilidad general en la zona oscura, solo se distingue claramente a un trabajador con equipo incompleto."
+   },
+   "actividad_desarrollada": "Trabajos menores en zona interior o acopio de materiales",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Acabados y obras menores",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260614_123204.jpg",
+   "fecha_hora": "2026-06-14 12:32:04",
+   "maquinaria": [
+    "Cargador frontal",
+    "Minicargador",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la zona de trabajo."
+   },
+   "actividad_desarrollada": "Trabajos generales de construccion en interiores y exteriores.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Buena"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260614_135526.jpg",
+   "fecha_hora": "2026-06-14 13:55:26",
+   "maquinaria": [
+    "Andamio"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260614_151849.jpg",
+   "fecha_hora": "2026-06-14 15:18:49",
+   "maquinaria": [
+    "Andamio"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Acabados u obra gris interior con estructura metalica de cubierta instalada.",
+   "certeza": "Baja"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

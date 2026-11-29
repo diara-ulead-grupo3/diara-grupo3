@@ -1,0 +1,114 @@
+{
+ "fecha": "20260622",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260622_081848.jpg",
+   "fecha_hora": "2026-06-22 08:18:48",
+   "maquinaria": [
+    "Andamios",
+    "Maquinaria menor"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260622_104433.jpg",
+   "fecha_hora": "2026-06-22 10:44:33",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas claramente en la imagen para evaluar el equipo de proteccion personal."
+   },
+   "actividad_desarrollada": "Sin actividad visible o zona de interior en penumbra",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260622_124923.jpg",
+   "fecha_hora": "2026-06-22 12:49:23",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la escena para evaluar el equipo de proteccion personal."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados o instalaciones interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260622_141236.jpg",
+   "fecha_hora": "2026-06-22 14:12:36",
+   "maquinaria": [
+    "Andamios",
+    "Manipulador telescopico"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Baja resolucion de camara, se distingue chaleco reflectivo en una persona pero no otros detalles."
+   },
+   "actividad_desarrollada": "Trabajos en interior de edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados y obras internas",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260622_153550.jpg",
+   "fecha_hora": "2026-06-22 15:35:50",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se aprecian personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

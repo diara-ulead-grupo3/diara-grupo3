@@ -1,0 +1,113 @@
+{
+ "fecha": "20260609",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260609_080346.jpg",
+   "fecha_hora": "2026-06-09 08:03:46",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observa personal en la zona visible de la obra."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260609_105014.jpg",
+   "fecha_hora": "2026-06-09 10:50:14",
+   "maquinaria": [
+    "Manipulador telescopico",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 3,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "La resolucion de la imagen no permite distinguir con claridad el uso de EPP detallado, aunque se observan chalecos reflectivos en algunas personas."
+   },
+   "actividad_desarrollada": "Trabajos generales en planta baja y circulacion de personal.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados y obras menores",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260609_123418.jpg",
+   "fecha_hora": "2026-06-09 12:34:18",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados intermedios",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260609_135732.jpg",
+   "fecha_hora": "2026-06-09 13:57:32",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas trabajadoras en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados y estructuras metalicas de cubierta",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260609_152046.jpg",
+   "fecha_hora": "2026-06-09 15:20:46",
+   "maquinaria": [
+    "Andamios"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Baja resolucion de la camara, apenas se distingue una persona con chaleco."
+   },
+   "actividad_desarrollada": "Trabajos en estructura y acabados interiores",
+   "condiciones_climaticas": {
+    "clima_general": "Parcialmente nublado",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura avanzada y cerramientos",
+   "certeza": "Baja"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

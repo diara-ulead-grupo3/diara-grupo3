@@ -1,0 +1,117 @@
+{
+ "fecha": "20260623",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260623_080535.jpg",
+   "fecha_hora": "2026-06-23 08:05:35",
+   "maquinaria": [
+    "Cargador frontal",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 2,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "La resolucion de la imagen no permite apreciar con claridad los EPP."
+   },
+   "actividad_desarrollada": "Trabajos generales en obra gris",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260623_105153.jpg",
+   "fecha_hora": "2026-06-23 10:51:53",
+   "maquinaria": [
+    "Cargador frontal",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Se observa una persona cerca de los andamios con chaleco reflectivo pero baja visibilidad general."
+   },
+   "actividad_desarrollada": "Trabajos en estructura y circulacion en planta baja",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados grises",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260623_123548.jpg",
+   "fecha_hora": "2026-06-23 12:35:48",
+   "maquinaria": [
+    "Retroexcavadora",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observa personal en la escena para evaluar el uso de EPP."
+   },
+   "actividad_desarrollada": "Trabajos generales de construccion en interiores",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260623_135855.jpg",
+   "fecha_hora": "2026-06-23 13:58:55",
+   "maquinaria": [
+    "Andamios",
+    "Retroexcavadora"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la imagen."
+   },
+   "actividad_desarrollada": "Trabajos generales de construccion en zona techada y semiabierta",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y cerramientos",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260623_152208.jpg",
+   "fecha_hora": "2026-06-23 15:22:08",
+   "maquinaria": [
+    "Andamios",
+    "Maquinaria menor"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la zona de trabajo."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

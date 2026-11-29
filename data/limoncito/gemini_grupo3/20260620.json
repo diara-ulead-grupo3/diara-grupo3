@@ -1,0 +1,117 @@
+{
+ "fecha": "20260620",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260620_080613.jpg",
+   "fecha_hora": "2026-06-20 08:06:13",
+   "maquinaria": [
+    "Andamios",
+    "Montacargas"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen para evaluar el EPP."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260620_105159.jpg",
+   "fecha_hora": "2026-06-20 10:51:59",
+   "maquinaria": [
+    "Andamios",
+    "Minicargador"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la zona de trabajo."
+   },
+   "actividad_desarrollada": "Trabajos en interiores con andamios instalados",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados y estructuras internas",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260620_123602.jpg",
+   "fecha_hora": "2026-06-20 12:36:02",
+   "maquinaria": [
+    "Retroexcavadora",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la escena para evaluar el equipo de proteccion personal."
+   },
+   "actividad_desarrollada": "Sin actividad visible en este sector de la obra",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura avanzada y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260620_135909.jpg",
+   "fecha_hora": "2026-06-20 13:59:09",
+   "maquinaria": [
+    "Andamios",
+    "Retroexcavadora"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la escena para evaluar el equipo de proteccion personal."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la toma",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260620_152218.jpg",
+   "fecha_hora": "2026-06-20 15:22:18",
+   "maquinaria": [
+    "Andamios",
+    "Retroexcavadora"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se aprecian trabajadores visibles en la toma."
+   },
+   "actividad_desarrollada": "Trabajos en zona interior y montaje de andamios",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

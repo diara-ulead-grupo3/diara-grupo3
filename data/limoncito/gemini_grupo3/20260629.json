@@ -1,0 +1,118 @@
+{
+ "fecha": "20260629",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260629_080606.jpg",
+   "fecha_hora": "2026-06-29 08:06:06",
+   "maquinaria": [
+    "Andamios",
+    "Grua"
+   ],
+   "personas_trabajadoras": 3,
+   "seguridad_laboral": {
+    "uso_casco": "Parcial",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Baja resolucion de la imagen impide ver con claridad el equipo de proteccion completo."
+   },
+   "actividad_desarrollada": "Trabajos en zona interior de la estructura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura avanzada y acabados interiores",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260629_105235.jpg",
+   "fecha_hora": "2026-06-29 10:52:35",
+   "maquinaria": [
+    "Andamios",
+    "Pluma de levante"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen para evaluar EPP"
+   },
+   "actividad_desarrollada": "Trabajos en zona techada y muros de concreto",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260629_123639.jpg",
+   "fecha_hora": "2026-06-29 12:36:39",
+   "maquinaria": [
+    "Andamios",
+    "Grua movil"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la escena para evaluar el uso de EPP."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260629_135951.jpg",
+   "fecha_hora": "2026-06-29 13:59:51",
+   "maquinaria": [
+    "Andamios",
+    "Grua"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Baja resolucion de camara dificulta evaluar EPP."
+   },
+   "actividad_desarrollada": "Trabajos generales en estructura de edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y acabados intermedios",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260629_152308.jpg",
+   "fecha_hora": "2026-06-29 15:23:08",
+   "maquinaria": [
+    "Andamios",
+    "Grua pequena",
+    "Retroexcavadora"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Se distingue una persona con chaleco visible pero los detalles de EPP no son claros por la resolucion."
+   },
+   "actividad_desarrollada": "Trabajos generales de construccion en estructura y patio interior",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados intermedios",
+   "certeza": "Baja"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

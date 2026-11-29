@@ -1,0 +1,236 @@
+# Desarrollo de la plataforma web
+
+## dIAra | Obras a la vista
+
+Responsable: Reychell Segura Fernández  
+Grupo 3 - Visualización de Datos  
+LEAD University - 2026
+
+## 1. Objetivo
+
+Desarrollar una plataforma web interactiva, accesible y fácil de utilizar que permita a la ciudadanía consultar y comprender la información disponible sobre las obras públicas monitoreadas por dIAra.
+
+La plataforma busca presentar los datos de una manera más sencilla, permitiendo explorar la actividad observada, consultar evidencia fotográfica y conocer las limitaciones de la información disponible.
+
+## 2. Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- JSON
+- Git y GitHub
+- GitHub Pages
+- Python HTTP Server para pruebas locales
+
+## 3. Evolución del diseño
+
+### Versión 1
+
+Se desarrolló la estructura inicial de la plataforma, incluyendo la navegación, las secciones principales y la carga centralizada de datos.
+
+### Versión 2
+
+Se incorporó una identidad visual propia denominada "Obras a la vista", navegación tipo aplicación, tarjetas interactivas, indicadores dinámicos y diseño responsive.
+
+### Versión 3
+
+Se mejoró la distribución de los elementos visuales y se incorporaron un calendario interactivo, opciones de accesibilidad, alto contraste, acceso flotante al asistente y un mecanismo para compartir la obra.
+
+### Versión 4
+
+Se incorporaron mejoras al panel principal utilizando los datos reales de la Escuela Barrio Limoncito.
+
+El detalle interactivo del día permite consultar el estado de la actividad, un resumen en lenguaje sencillo, la cantidad de fotografías capturadas, las fotografías aptas para análisis y las detecciones de personas y maquinaria cuando existe información suficiente.
+
+También se actualizaron las tarjetas de resumen para mostrar cifras calculadas automáticamente a partir de los datos disponibles, en lugar de presentar únicamente estados generales.
+
+En coordinación con el equipo, se integró una nueva identidad visual basada en los colores y las tipografías de la Contraloría General de la República (CGR), retomando la propuesta visual desarrollada durante la Fase II.
+
+Además, se incorporó una fotografía real de la obra en la portada, sustituyendo la ilustración cuando existe evidencia fotográfica disponible que puede cargarse correctamente.
+
+## 4. Principios de visualización aplicados
+
+### Jerarquía visual
+
+Se priorizó la información más importante para la ciudadanía, como el nombre de la obra, su ubicación, la fecha del último registro disponible y los principales indicadores de actividad.
+
+Las tarjetas permiten conocer rápidamente la situación general de la información antes de explorar registros específicos.
+
+### Uso del color
+
+En las primeras versiones se utilizó una paleta de colores verdes, dorados y fondos claros.
+
+Posteriormente, se adoptó una identidad visual basada en la paleta de la CGR para mantener una mayor relación con el ecosistema de dIAra y los prototipos de la Fase II.
+
+Los principales colores utilizados son:
+
+- Índigo: #384A99
+- Azul: #0071E3
+- Naranja: #EA7305
+- Fondo claro: #F5F7FA
+
+También se incorporaron las tipografías Rubik para los títulos e Inter Tight para los textos.
+
+Los estados de los datos se acompañan de textos y símbolos para evitar depender únicamente del color al comunicar información.
+
+### Reducción de carga cognitiva
+
+La información se distribuyó en diferentes secciones, tarjetas y explicaciones desplegables para evitar saturar a las personas usuarias.
+
+Se incorporaron resúmenes en lenguaje sencillo que permiten comprender los registros sin necesidad de tener conocimientos técnicos sobre el procesamiento de imágenes.
+
+### Interactividad
+
+Se incorporó un calendario que permite explorar los registros por fecha y consultar los indicadores correspondientes.
+
+Al seleccionar una fecha, el panel actualiza automáticamente el detalle del día, mostrando su estado, el resumen de lo observado y la información disponible.
+
+### Accesibilidad
+
+Se implementaron opciones para aumentar el tamaño del texto, activar el alto contraste y adaptar la interfaz a diferentes tamaños de pantalla.
+
+Se realizaron pruebas funcionales de estas opciones después de integrar la nueva identidad visual.
+
+Aunque las funcionalidades operan correctamente en las pruebas realizadas, todavía se requiere una evaluación formal de accesibilidad y usabilidad.
+
+### Comunicación de incertidumbre
+
+Se diferencia la actividad detectada del avance contractual de la obra.
+
+Para evitar interpretaciones incorrectas, el detalle diario utiliza los cinco estados definidos en el módulo de datos:
+
+- Con actividad.
+- Con actividad, con fotografías de baja calidad.
+- Sin actividad visible.
+- No se puede saber.
+- Sin datos.
+
+Los periodos sin información no se presentan como ausencia de actividad ni como evidencia de atrasos.
+
+Cuando las fotografías no permiten determinar lo ocurrido durante el día, se comunica esta limitación en lugar de presentar valores que puedan generar conclusiones incorrectas.
+
+## 5. Respuesta a la retroalimentación
+
+Se priorizó una solución web ligera, adaptable a dispositivos móviles y desarrollada con tecnologías que no requieren infraestructura compleja.
+
+A partir de la retroalimentación recibida durante las fases anteriores, se mejoró la presentación de los indicadores, la exploración de fechas, la comunicación de incertidumbre y la claridad de la información.
+
+También se retomó la identidad visual de la CGR para mantener una mayor coherencia entre los diferentes componentes del proyecto.
+
+La incorporación de fotografías reales y resúmenes diarios permite que la plataforma presente información más cercana a las necesidades de la ciudadanía.
+
+## 6. Integración de módulos y datos reales
+
+Se conservaron los identificadores HTML acordados con el equipo y se implementó un mecanismo centralizado para compartir los datos entre los componentes de la plataforma.
+
+Actualmente, el panel obtiene la información del archivo `data/datos_limoncito.json`, generado por el módulo de datos y automatización.
+
+La carga de información se realiza mediante JavaScript, utilizando el objeto `window.datosDiara` y el evento `datosDiaraListos` para facilitar la integración con los demás módulos.
+
+También se conserva el evento `diaraFechaSeleccionada`, que permite comunicar la fecha seleccionada a otros componentes de la plataforma.
+
+La actualización de los datos se realiza mediante el workflow de GitHub Actions denominado "Datos Limoncito".
+
+### Indicadores del panel principal
+
+Las tarjetas de resumen presentan los siguientes indicadores:
+
+- Días con actividad observada.
+- Días con información útil.
+- Días sin conclusión o sin fotografías.
+- Avance contractual.
+
+Durante las pruebas realizadas el 29 de noviembre de 2026, el conjunto de datos contenía 295 días clasificados de la siguiente manera:
+
+| Estado | Cantidad de días |
+|---|---:|
+| Con actividad | 134 |
+| Con actividad, con fotografías de baja calidad | 45 |
+| Sin actividad visible | 7 |
+| No se puede saber | 107 |
+| Sin datos | 2 |
+| Total | 295 |
+
+A partir de esta información, el panel mostró 179 días con actividad observada, 186 días con información útil y 109 días sin conclusión o sin fotografías.
+
+Los indicadores se calculan automáticamente desde el archivo JSON, por lo que estas cantidades pueden cambiar conforme se actualicen los datos.
+
+El avance contractual se presenta como no disponible debido a que no se cuenta con información oficial suficiente para calcularlo.
+
+## 7. Pruebas realizadas
+
+Se realizaron pruebas locales de navegación, carga de datos, selección de fechas, indicadores dinámicos y adaptación a diferentes tamaños de pantalla.
+
+Después de incorporar los datos reales, se verificó que el detalle diario mostrara correctamente los diferentes estados y sus respectivas limitaciones.
+
+Entre las fechas utilizadas para las pruebas se encuentran:
+
+| Fecha | Estado verificado |
+|---|---|
+| 11 de septiembre de 2025 | No se puede saber |
+| 13 de septiembre de 2025 | Sin datos |
+| 18 de septiembre de 2025 | Con actividad, con fotografías de baja calidad |
+| 12 de febrero de 2026 | Con actividad |
+| 1 de abril de 2026 | Sin actividad visible |
+
+También se comprobó:
+
+- Carga de datos reales desde el archivo JSON.
+- Actualización automática de las tarjetas al cargar los datos.
+- Funcionamiento del calendario y la selección de fechas.
+- Presentación del resumen diario.
+- Visualización de la cantidad de fotografías disponibles.
+- Comunicación de las limitaciones de la evidencia.
+- Funcionamiento de las opciones de texto grande y alto contraste.
+- Adaptación de la plataforma al formato móvil.
+- Integración de los colores y tipografías de la CGR.
+- Carga de la fotografía real en la portada.
+- Conservación de la navegación después de integrar los cambios.
+
+Estas pruebas corresponden a una revisión técnica y funcional de la plataforma, no a las pruebas formales con usuarios del público objetivo.
+
+## 8. Control de versiones y publicación
+
+El desarrollo de la plataforma se gestionó mediante Git y GitHub, utilizando ramas independientes para facilitar el trabajo colaborativo.
+
+La estructura inicial y las primeras versiones se desarrollaron en la rama `frontend`.
+
+Para implementar las mejoras del detalle diario y las tarjetas con datos reales, se creó la rama `frontend-mejoras` a partir de la versión actualizada de `main`.
+
+La identidad visual de la CGR se incorporó mediante el Pull Request #8. Posteriormente, se integraron estos cambios en la rama de mejoras, resolviendo los conflictos de código y conservando las funcionalidades desarrolladas por el equipo.
+
+La plataforma cuenta con publicación mediante GitHub Pages.
+
+Repositorio:
+https://github.com/diara-ulead-grupo3/diara-grupo3
+
+Plataforma web:
+https://diara-ulead-grupo3.github.io/diara-grupo3/frontend/
+
+## 9. Limitaciones actuales
+
+- La información depende de la disponibilidad y calidad de las fotografías capturadas por la cámara.
+- Los datos se obtienen mediante el procesamiento de imágenes, por lo que pueden existir errores o limitaciones en las detecciones.
+- La ausencia de actividad visible no demuestra que la obra se encuentre detenida.
+- No se calcula el avance contractual a partir de fotografías.
+- No se dispone de información suficiente para determinar la actividad fuera del horario de captura de la cámara.
+- Los demás módulos del equipo se encuentran en proceso de integración y validación.
+- Las pruebas formales de accesibilidad y usabilidad con el público objetivo están pendientes.
+
+## 10. Próximos pasos
+
+- Integrar las visualizaciones interactivas del equipo.
+- Integrar la galería fotográfica y el comparador de imágenes.
+- Integrar el asistente y los canales de comunicación.
+- Mantener una identidad visual consistente entre todos los módulos.
+- Realizar pruebas formales de usabilidad con personas del público objetivo.
+- Implementar mejoras a partir de los resultados obtenidos.
+- Validar y publicar la versión final integrada del proyecto.
+
+## 11. Conclusión
+
+El desarrollo de la plataforma permitió pasar de una estructura inicial con datos simulados a una solución interactiva que utiliza información real de la Escuela Barrio Limoncito.
+
+Las mejoras realizadas permiten que la ciudadanía consulte los registros de una manera más sencilla, comprenda los estados de actividad y conozca las limitaciones de la información disponible.
+
+La integración de la identidad visual de la CGR también permite mantener una mayor coherencia con los prototipos desarrollados en las fases anteriores y con el trabajo realizado por los demás integrantes del equipo.

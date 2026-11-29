@@ -1,0 +1,117 @@
+{
+ "fecha": "20260528",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260528_080405.jpg",
+   "fecha_hora": "2026-05-28 08:04:05",
+   "maquinaria": [
+    "Andamios",
+    "Vehiculo liviano"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan trabajadores en la escena debido a la distancia y calidad de la imagen."
+   },
+   "actividad_desarrollada": "Trabajos en zona interior o pasillo con presencia de andamios instalados.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados o instalaciones interiores con andamios montados",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260528_102915.jpg",
+   "fecha_hora": "2026-05-28 10:29:15",
+   "maquinaria": [
+    "Andamios",
+    "Vehiculo liviano"
+   ],
+   "personas_trabajadoras": 2,
+   "seguridad_laboral": {
+    "uso_casco": "Si",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "Si",
+    "observaciones": "Se observa operario en andamio con arnés y casco, pero la imagen no permite distinguir chaleco con claridad."
+   },
+   "actividad_desarrollada": "Trabajos en altura sobre andamios",
+   "condiciones_climaticas": {
+    "clima_general": "Parcialmente nublado",
+    "visibilidad": "Buena"
+   },
+   "etapa_constructiva": "Estructura y acabados",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260528_123343.jpg",
+   "fecha_hora": "2026-05-28 12:33:43",
+   "maquinaria": [
+    "Andamios",
+    "Estructura metalica de techo"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen para evaluar el equipo de proteccion."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados intermedios",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260528_135658.jpg",
+   "fecha_hora": "2026-05-28 13:56:58",
+   "maquinaria": [
+    "Andamios",
+    "Generador electrico"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "Si",
+    "uso_chaleco": "Si",
+    "uso_arnes_altura": "No aplica",
+    "observaciones": "Se observa un trabajador con equipo de proteccion basico a nivel de piso."
+   },
+   "actividad_desarrollada": "Trabajos generales en interiores y montaje",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados y estructuras secundarias",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260528_152015.jpg",
+   "fecha_hora": "2026-05-28 15:20:15",
+   "maquinaria": [
+    "Retroexcavadora",
+    "Andamios"
+   ],
+   "personas_trabajadoras": 5,
+   "seguridad_laboral": {
+    "uso_casco": "Parcial",
+    "uso_chaleco": "Parcial",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Se observan trabajadores con chalecos reflectivos de alta visibilidad, pero la resolucion de la imagen dificulta verificar el detalle del uso correcto de cascos y otros EPP en todos los operarios."
+   },
+   "actividad_desarrollada": "Trabajos generales de construccion en planta baja y montaje",
+   "condiciones_climaticas": {
+    "clima_general": "Parcialmente nublado",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados intermedios",
+   "certeza": "Media"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}

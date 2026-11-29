@@ -1,0 +1,91 @@
+# Actualiza los datos reales de la Escuela de Limoncito (módulo de datos y automatización, Grupo 3).
+#
+# - Se ejecuta a mano (Actions > "Datos Limoncito" > Run workflow), al subir cambios a los scripts
+#   y tres veces al día (2:40 a. m., 6:15 a. m. y 2:40 p. m. hora de Costa Rica) (la programación diaria solo funciona
+#   cuando este archivo está en la rama principal).
+# - Las fotos descargadas y las detecciones se guardan en la caché de Actions: cada día solo se
+#   procesan las fotos nuevas.
+# - La clave de Gemini se lee del secreto GEMINI_API_KEY. Si no existe, se omite ese paso.
+# - El bot guarda SOLO archivos de data/ directamente en main (excepción acordada a la regla 2 del
+#   README): nunca cambia código, y así la plataforma publicada siempre muestra los datos del día.
+name: Datos Limoncito
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/datos-limoncito.yml"]
+  # Tres horarios: GitHub a veces atrasa o se salta corridas programadas, y el proceso es incremental
+  # (solo trabaja lo nuevo), así que repetirlo no duplica nada. La cuota gratuita de Gemini se renueva
+  # a medianoche del Pacífico (2:00 a. m. en Costa Rica): la primera corrida la aprovecha completa.
+  schedule:
+    - cron: "40 8 * * *"    # 2:40 a. m. en Costa Rica
+    - cron: "15 12 * * *"   # 6:15 a. m. en Costa Rica
+    - cron: "40 20 * * *"   # 2:40 p. m. en Costa Rica
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: datos-limoncito
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Instalar dependencias (PyTorch sin CUDA)
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r scripts/requirements.txt
+
+      - name: Recuperar fotos y detecciones de ejecuciones anteriores
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/limoncito/fotos
+            data/limoncito/cache_deteccion.jsonl
+            yolo11s_openvino_model
+          key: limoncito-${{ github.run_id }}
+          restore-keys: limoncito-
+
+      - name: Correr el proceso completo
+        run: bash scripts/actualizar.sh
+
+      - name: Guardar los datos actualizados en el repositorio
+        run: |
+          git config user.name "datos-limoncito[bot]"
+          git config user.email "datos-limoncito@users.noreply.github.com"
+          git add data/datos_limoncito.json data/fotos_limoncito.json data/alertas_limoncito.json data/limoncito
+          # Seguridad: el bot solo puede subir archivos dentro de data/.
+          if git diff --cached --name-only | grep -v '^data/'; then
+            echo "El bot intentó guardar archivos fuera de data/; se cancela." && exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los datos."
+          else
+            git commit -m "Datos Limoncito: actualización automática $(date -u +%Y-%m-%d)"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
+
+      # Los cambios que sube el bot no siempre disparan la publicación de Pages: se pide a mano.
+      - name: Publicar la plataforma con los datos nuevos
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "No se pudo pedir la publicación de Pages."

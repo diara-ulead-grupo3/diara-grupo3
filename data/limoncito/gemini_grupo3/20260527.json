@@ -1,0 +1,117 @@
+{
+ "fecha": "20260527",
+ "images": [
+  {
+   "nombre_imagen": "IMG_CAM_01_20260527_081719.jpg",
+   "fecha_hora": "2026-05-27 08:17:19",
+   "maquinaria": [
+    "Andamios",
+    "Minicargador"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "La resolucion de la imagen no permite apreciar el equipo de proteccion personal con claridad."
+   },
+   "actividad_desarrollada": "Trabajos en zona interior o pasillo con andamios instalados",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Acabados u obra gris avanzada con estructuras metalicas y modulares",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260527_104234.jpg",
+   "fecha_hora": "2026-05-27 10:42:34",
+   "maquinaria": [
+    "Andamios",
+    "Retroexcavadora"
+   ],
+   "personas_trabajadoras": 1,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "La calidad de la imagen y la distancia impiden evaluar los elementos de proteccion personal con claridad."
+   },
+   "actividad_desarrollada": "Trabajos en zona interior de la edificacion",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Mala"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Baja"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260527_124733.jpg",
+   "fecha_hora": "2026-05-27 12:47:33",
+   "maquinaria": [
+    "Andamios",
+    "Estructura metalica"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observan personas en la imagen."
+   },
+   "actividad_desarrollada": "Sin actividad visible en el momento de la captura",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260527_141050.jpg",
+   "fecha_hora": "2026-05-27 14:10:50",
+   "maquinaria": [
+    "Andamios",
+    "Estructura metalica"
+   ],
+   "personas_trabajadoras": 0,
+   "seguridad_laboral": {
+    "uso_casco": "No determinable",
+    "uso_chaleco": "No determinable",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "No se observa personal en la imagen debido a la distancia y la calidad de la toma."
+   },
+   "actividad_desarrollada": "Trabajos en estructura y andamios internos",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  },
+  {
+   "nombre_imagen": "IMG_CAM_01_20260527_153408.jpg",
+   "fecha_hora": "2026-05-27 15:34:08",
+   "maquinaria": [
+    "Andamios",
+    "Estructura metalica de techo"
+   ],
+   "personas_trabajadoras": 3,
+   "seguridad_laboral": {
+    "uso_casco": "Si",
+    "uso_chaleco": "Si",
+    "uso_arnes_altura": "No determinable",
+    "observaciones": "Se observa un trabajador en andamio con casco y chaleco reflectivo."
+   },
+   "actividad_desarrollada": "Trabajos en altura utilizando andamios y montajes de estructura.",
+   "condiciones_climaticas": {
+    "clima_general": "No determinable",
+    "visibilidad": "Regular"
+   },
+   "etapa_constructiva": "Estructura y acabados interiores",
+   "certeza": "Media"
+  }
+ ],
+ "total": 5,
+ "modelo": "gemini-3.5-flash-lite"
+}
