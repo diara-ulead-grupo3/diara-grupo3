@@ -1,0 +1,39 @@
+name: Galería y comparador
+
+on:
+  push:
+    branches: [galeria-usabilidad]
+    paths:
+      - 'galeria/**'
+      - 'pruebas/galeria.test.cjs'
+      - 'frontend/index.html'
+      - 'data/fotos_limoncito.json'
+      - '.github/workflows/galeria.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'galeria/**'
+      - 'pruebas/galeria.test.cjs'
+      - 'frontend/index.html'
+      - 'data/fotos_limoncito.json'
+      - '.github/workflows/galeria.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verificar-galeria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verificar sintaxis
+        run: |
+          node --check galeria/modelo.js
+          node --check galeria/galeria.js
+      - name: Probar contrato de datos y comparador
+        run: node --test pruebas/galeria.test.cjs

@@ -67,4 +67,16 @@ La revisión comprueba muestras, no las 6.575 descargas. Drive puede cambiar su 
 
 La evidencia inicial y su alcance están en `pruebas/hallazgos-iniciales.md`. El protocolo para la siguiente sesión está en `pruebas/protocolo-usabilidad.md` y la hoja de registro vacía en `pruebas/registro-usabilidad.csv`.
 
-`documentacion/informe-fase-iii.html` contiene una versión preliminar de dos páginas para revisión del equipo. Debe completarse con las pruebas de la versión integrada y la confirmación de los módulos de cada integrante antes de presentarla como informe final. No se incorporan resultados de pruebas futuras.
+El informe de integración de dos páginas está en `output/pdf/informe-fase-iii.pdf`, con versión editable en `documentacion/informe-fase-iii.html`. Incorpora el aporte definitivo de Luis del 29-nov: costo de la muestra de 380 fotos y validación manual de 60 fotos. Se distingue el Gemini publicado por la CGR del modelo 3.5 usado por el grupo.
+
+`output/pdf/anexos-flujo-diara.pdf` adjunta los dos diagramas de Luis sin modificar sus cifras históricas; cada página identifica su corte del 28-nov. La tabla y cifras actuales del informe prevalecen para los resultados del 29-nov. Ambos PDFs tienen dos páginas y se revisaron visualmente tras renderizarlos.
+
+Se regeneran con Python, `reportlab` y `pypdf` mediante `python documentacion/generar-informe.py`. El generador lee el informe HTML y los diagramas del repositorio; no requiere servicios externos. Usa Segoe UI en Windows, con alternativa Helvetica.
+
+El cierre del informe final sigue dependiendo de la nueva sesión con personas usuarias y la consolidación de los módulos restantes del equipo. No se incorporan resultados de pruebas futuras.
+
+## Verificación de integración con la versión actual del equipo
+
+Se integró `main` en el commit `0134aff`, cuya base incluye el PR #12 de visualizaciones y la plataforma con estilo CGR. El único conflicto estaba en la cabecera HTML: se conservaron las fuentes, recursos y scripts del equipo, además de los tres recursos de la galería.
+
+En Chrome se verificó el recorrido Actividad → línea de tiempo → 11-feb-2026 → «Ver fotografías de este día»: la galería abrió en esa fecha con las 40 capturas del catálogo. Se repitieron las comprobaciones de ampliación real de Drive a 1600 píxeles, orientación, día sin fotos, alto contraste y vista móvil de 390 × 844 sin desbordamiento horizontal. No se observaron errores de consola en ese flujo. Las ocho pruebas automáticas vuelven a pasar con el catálogo actualizado.

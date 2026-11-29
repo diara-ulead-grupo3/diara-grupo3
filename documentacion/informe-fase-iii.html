@@ -1,37 +1,39 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dIAra Fase III · Informe preliminar de dos páginas</title>
+<title>dIAra Fase III · Informe de integración de dos páginas</title>
 <style>
 @page { size:A4; margin:0; }
 * { box-sizing:border-box; }
-body { margin:0; background:#e9ecef; color:#202b33; font:10.5pt/1.45 system-ui,sans-serif; }
+body { margin:0; background:#e9ecef; color:#202b33; font:10pt/1.4 system-ui,sans-serif; }
 .pagina { width:210mm; height:297mm; padding:18mm 19mm; background:white; margin:14px auto; position:relative; }
 header { border-top:5px solid #384a99; padding-top:10px; margin-bottom:16px; }
 h1 { font-size:21pt; line-height:1.15; margin:8px 0; color:#384a99; }
-h2 { font-size:12pt; margin:16px 0 5px; color:#384a99; }
-p { margin:7px 0; } .meta { color:#465264; font-size:9pt; }
+h2 { font-size:12pt; margin:13px 0 5px; color:#384a99; }
+p { margin:6px 0; } .meta { color:#465264; font-size:8pt; }
 .estado { display:inline-block; font-weight:700; font-size:9pt; padding:4px 7px; background:#eef0f8; }
 table { width:100%; border-collapse:collapse; font-size:9.5pt; margin:8px 0; }
-th,td { text-align:left; vertical-align:top; padding:7px; border-bottom:1px solid #dcdfe2; }
+th,td { text-align:left; vertical-align:top; padding:6px; border-bottom:1px solid #dcdfe2; }
 th { background:#eef0f8; } footer { position:absolute; bottom:12mm; left:19mm; right:19mm; border-top:1px solid #dcdfe2; padding-top:5px; font-size:8pt; color:#465264; }
 ul { padding-left:18px; margin:6px 0; } li { margin:4px 0; }
 @media print { body { background:white; } .pagina { margin:0; break-after:page; } .pagina:last-child { break-after:auto; } }
 @media screen and (max-width:820px) { body { overflow-x:auto; } }
 </style></head><body>
 <article class="pagina">
-<header><span class="estado">Versión preliminar para revisión del equipo</span><h1>dIAra y la evidencia visual de Limoncito</h1><p class="meta">Fase III · Visualización de Datos · Grupo 3 · LEAD University<br>Consolidación de la contribución de Walter Bowyer · Corte del 29 de noviembre de 2026</p></header>
+<header><span class="estado">Informe de integración · Validación con usuarios pendiente</span><h1>dIAra y la evidencia visual de Limoncito</h1><p class="meta">Fase III · Visualización de Datos · Grupo 3 · LEAD University<br>Consolidación: Walter Bowyer · Corte del 29 de noviembre de 2026</p></header>
 <h2>Problema y propósito</h2>
 <p>La ciudadanía necesita entender qué se observa en una obra pública, en qué momento y con qué límites. Las fotografías y detecciones de dIAra aportan evidencia de la Escuela de Limoncito, pero no equivalen al avance contractual ni certifican las condiciones de seguridad.</p>
 <p>La evaluación inicial compartida por el equipo el 30 de septiembre de 2026 identificó un problema central: una participante necesitó contexto para entender el sitio y ayuda para cambiar de fecha. Tampoco distinguía si las fotos correspondían a días diferentes o a horas de una misma jornada.</p>
 <h2>Datos y arquitectura de la solución</h2>
-<p>El repositorio combina extracción, control automático de calidad y detecciones con una plataforma web adaptable. Los módulos se distribuyen entre datos y automatización; plataforma móvil; visualizaciones; comunicación ciudadana; y evidencia visual y usabilidad. Walter tiene a su cargo este último módulo y la consolidación del informe.</p>
-<p>El catálogo inspeccionado contiene <strong>6.575 fotos de 293 días</strong>, entre el 11 de septiembre de 2025 y el 2 de julio de 2026. El control de calidad marca 4.109 como usables. Hay 2.172 fotos invertidas, de las cuales 2.156 son usables. Estos conteos corresponden al JSON revisado y pueden cambiar con su actualización.</p>
+<p>La plataforma adaptable a celulares reúne un resumen ciudadano, calendario, gráficos de actividad, línea de tiempo, panel de seguridad y evidencia fotográfica. Comparte datos reales y selección de fecha entre módulos, con la paleta de la CGR y modos de accesibilidad. El canal de comunicación se integra por separado.</p>
+<p>Datos y automatización, aporte de Luis Rodríguez: se procesan <strong>6.575 fotos de 293 días con capturas</strong>, del 11-sep-2025 al 2-jul-2026. El intervalo comprende 295 días, incluidos dos sin fotos. La CGR analizó 385 imágenes (6 %). El proceso del grupo corre diariamente con GitHub Actions: el control gratuito de calidad marca como no usables el 38 % de las fotos; YOLO11s cuenta personas y camiones sin costo por consulta; Gemini 3.5 Flash-Lite analiza una muestra de hasta cinco fotos usables por día.</p>
+<h2>Costo y desempeño de los modelos</h2>
+<p>La muestra de 380 imágenes analizada por el grupo con Gemini 3.5 Flash-Lite costó <strong>US$0,34</strong>, aproximadamente US$0,0009 por foto. En una validación distinta, una persona contó 138 personas en 60 fotos; el análisis de Gemini publicado por la CGR contó 143 y YOLO11s, 61. El error absoluto medio por foto fue 0,95 y 1,52, respectivamente. Detectaron correctamente presencia o ausencia de personas en 50 de 60 fotos (83 %) y 47 de 60 (78 %).</p>
+<p>Esto respalda usar YOLO como filtro gratuito de presencia y Gemini para mayor detalle. La validación corresponde al Gemini de la CGR, cuya versión no se declara, y a un solo evaluador humano; no valida directamente el modelo 3.5 del grupo. El costo y la precisión provienen de muestras diferentes.</p>
 <h2>Contribución de evidencia visual</h2>
-<p>La galería permite elegir fecha y calidad, recorrer páginas de hasta doce fotografías y ampliar una captura. Cada imagen muestra fecha completa, hora de la cámara, evaluación de calidad y enlace a Drive. Se corrige la orientación mediante un giro de 180° cuando el catálogo lo indica, conservando el encuadre completo.</p>
-<p>El comparador presenta dos capturas con fecha y hora independientes. Verifica que el momento «Antes» preceda al momento «Después» y permite comparar dos horas de un mismo día. La ampliación dispone de botones de navegación, soporte de teclado y cierre con Escape.</p>
+<p>La galería permite elegir fecha y calidad, recorrer páginas de doce fotografías y ampliar una captura. Cada imagen identifica fecha, hora, calidad y fuente. El giro de 180° corrige fotos invertidas sin recortar el encuadre. El comparador valida la secuencia antes/después, incluso entre dos horas del mismo día. Botones explícitos y teclado permiten navegar y cerrar la ampliación.</p>
 <h2>Comunicación de límites</h2>
-<p>Una imagen ausente o borrosa no demuestra inactividad. La calidad automática no certifica seguridad. El sitio no es una transmisión en vivo y la hora se conserva como la indica la cámara, sin atribuirle una zona horaria que el catálogo no declara. No se estiman porcentajes de avance a partir de fotografías.</p>
-<footer>Informe preliminar · Evidencia visual, usabilidad y calidad · Página 1 de 2</footer>
+<p>Una imagen ausente o borrosa no demuestra inactividad ni incumplimiento. No hay cobertura nocturna sistemática ni transmisión en vivo. La hora se presenta como la indica la cámara, sin atribuirle una zona horaria no declarada. La actividad detectada no equivale al avance contractual.</p>
+<footer>Informe de integración · Grupo 3 · Página 1 de 2</footer>
 </article>
 <article class="pagina">
 <header><h1>Evaluación y siguiente validación</h1><p class="meta">Resultados iniciales, verificación técnica y trabajo pendiente</p></header>
@@ -51,7 +53,9 @@ ul { padding-left:18px; margin:6px 0; } li { margin:4px 0; }
 <p>La siguiente sesión retoma las cinco tareas originales y añade la interpretación de un día sin fotos y la navegación de la galería. Se registrarán versión, dispositivo, resultado, ayuda, tiempo observado y comentarios, usando códigos de participante. Las tareas de módulos que todavía no estén disponibles se marcarán como no evaluadas.</p>
 <p>Las correcciones se priorizarán por el riesgo de producir conclusiones erróneas y por los bloqueos de navegación. Cada cambio requerirá repetir la tarea correspondiente para distinguir una mejora implementada de una mejora validada.</p>
 <h2>Consolidación pendiente</h2>
-<p>Antes de entregar la versión final, el equipo debe integrar y verificar sus módulos, aplicar el protocolo con participantes y completar los resultados. También debe confirmar los aportes sobre costo y desempeño de los modelos. Este informe no presenta resultados futuros ni declara terminada la plataforma completa.</p>
-<p class="meta">Fuentes del proyecto: README.md; data/fotos_limoncito.json; documentacion/datos-automatizacion.md; pruebas/hallazgos-iniciales.md; documentacion/galeria-usabilidad.md. Evidencia inicial: mensajes del grupo del proyecto del 30-sep-2026, 20:05–20:10.</p>
-<footer>Informe preliminar · Pendiente validación de la versión integrada · Página 2 de 2</footer>
+<p>La contribución de Walter integra la galería con la plataforma y las visualizaciones actuales. Para cerrar la validación de usabilidad, el equipo debe acordar y aplicar la siguiente sesión, registrar resultados y repetir las tareas afectadas por mejoras. El conteo humano de personas en fotos es una evaluación del detector, no una prueba de uso de la plataforma.</p>
+<h2>Fuentes y diagramas del proceso</h2>
+<p class="meta">Datos y validación: <a href="https://github.com/diara-ulead-grupo3/diara-grupo3/blob/main/documentacion/datos-automatizacion.md#6-costo-y-desempe%C3%B1o-modelo-abierto-vs-gemini">documentación de Luis, sección 6</a>, con el registro de 60 fotos en data/limoncito/conteo_humano.csv. Usabilidad: pruebas/hallazgos-iniciales.md, protocolo-usabilidad.md y registro-usabilidad.csv. Verificación técnica: documentacion/galeria-usabilidad.md. Evidencia inicial: mensajes del grupo del proyecto del 30-sep-2026, 20:05-20:10.</p>
+<p class="meta">Diagramas de Luis, adjuntos de referencia del corte del 28-nov: <a href="diagramas/antes.png">flujo anterior</a> y <a href="diagramas/despues.png">flujo automatizado propuesto</a>. Sus cifras y horarios reflejan ese corte; los resultados de validación y costo actualizados son los de este informe y la sección 6 de la documentación.</p>
+<footer>Informe de integración · Pendiente sesión con usuarios · Página 2 de 2</footer>
 </article></body></html>
