@@ -1,0 +1,2 @@
+# Conservar los bytes de los informes PDF en todas las plataformas.
+*.pdf binary
