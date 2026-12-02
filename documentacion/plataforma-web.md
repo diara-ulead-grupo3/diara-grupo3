@@ -1,6 +1,6 @@
 # Desarrollo de la plataforma web
 
-## dIAra | Obras a la vista
+## dIAra | La obra, día a día
 
 Responsable: Reychell Segura Fernández  
 Grupo 3 - Visualización de Datos  
@@ -47,6 +47,47 @@ También se actualizaron las tarjetas de resumen para mostrar cifras calculadas 
 En coordinación con el equipo, se integró una nueva identidad visual basada en los colores y las tipografías de la Contraloría General de la República (CGR), retomando la propuesta visual desarrollada durante la Fase II.
 
 Además, se incorporó una fotografía real de la obra en la portada, sustituyendo la ilustración cuando existe evidencia fotográfica disponible que puede cargarse correctamente.
+
+
+### Versión 5
+
+En esta versión se realizaron ajustes para que la plataforma tuviera una identidad más cercana a un portal de consulta ciudadana.
+
+Se cambió el lema a "La obra, día a día" y se incorporó un símbolo propio relacionado con infraestructura. Se simplificaron los textos, se eliminaron subtítulos redundantes y se redujeron algunos elementos decorativos.
+
+También se eliminó la etiqueta de prototipo académico del encabezado, conservando esta aclaración en el pie de página y en la sección de fuentes.
+
+El acceso al asistente se trasladó al final del contenido para evitar que quedara encima de las fotografías, los gráficos y otros controles, especialmente en dispositivos móviles.
+
+#### La obra a través del tiempo
+
+A partir de una sugerencia del equipo y como propuesta inspirada en el trabajo de Pablo Robles sobre la comunicación visual de cambios a lo largo del tiempo, se desarrolló un recorrido fotográfico interactivo.
+
+Esta funcionalidad permite:
+
+- Recorrer las fechas mediante una barra deslizante.
+- Avanzar y retroceder entre los registros diarios.
+- Consultar una fotografía representativa de cada fecha.
+- Conocer el estado del día y su resumen.
+- Identificar las fechas sin fotografías o con evidencia insuficiente.
+- Corregir la orientación de las fotografías invertidas.
+- Acceder a la galería conservando la fecha seleccionada.
+
+Para seleccionar las fotografías se priorizan las imágenes aptas para análisis y las horas cercanas al mediodía. Esta selección permite mantener un criterio relativamente consistente durante el recorrido.
+
+El componente utiliza los registros reales del archivo JSON existente y no requiere modificar los procesos de automatización ni los módulos de visualizaciones y galería.
+
+Se mantiene la aclaración de que los cambios visibles en las fotografías no representan un porcentaje de avance contractual.
+
+#### Archivos modificados
+
+| Archivo | Cambio |
+|---|---|
+| `frontend/index.html` | Identidad visual, textos y estructura del recorrido. |
+| `frontend/styles.css` | Estilos del recorrido, accesibilidad y ajustes visuales. |
+| `frontend/app.js` | Actualización del lema y aviso de procedencia. |
+| `frontend/recorrido.js` | Nuevo componente de exploración fotográfica. |
+
 
 ## 4. Principios de visualización aplicados
 
@@ -189,6 +230,24 @@ También se comprobó:
 
 Estas pruebas corresponden a una revisión técnica y funcional de la plataforma, no a las pruebas formales con usuarios del público objetivo.
 
+
+### Pruebas funcionales de la V5
+
+El 2 de diciembre de 2026 se realizaron pruebas locales del nuevo recorrido fotográfico.
+
+| Prueba | Resultado |
+|---|---|
+| Cambio de fecha mediante la barra deslizante | Correcto |
+| Navegación mediante flechas | Correcto |
+| Carga de fotografías reales | Correcto |
+| Consulta de una fecha sin fotografías | Correcto |
+| Sincronización con la galería | Correcto |
+| Texto grande y alto contraste | Correcto |
+| Revisión de la navegación móvil | Correcto |
+
+Estas comprobaciones corresponden a pruebas funcionales internas. No sustituyen la evaluación formal de usabilidad con personas del público objetivo.
+
+
 ## 8. Control de versiones y publicación
 
 El desarrollo de la plataforma se gestionó mediante Git y GitHub, utilizando ramas independientes para facilitar el trabajo colaborativo.
@@ -199,7 +258,9 @@ Para implementar las mejoras del detalle diario y las tarjetas con datos reales,
 
 La identidad visual de la CGR se incorporó mediante el Pull Request #8. Posteriormente, se integraron estos cambios en la rama de mejoras, resolviendo los conflictos de código y conservando las funcionalidades desarrolladas por el equipo.
 
-La plataforma cuenta con publicación mediante GitHub Pages.
+Para desarrollar la V5 se creó la rama `frontend-v5` desde `origin/main`, conservando los cambios previamente integrados por los demás integrantes.
+
+La plataforma cuenta con publicación mediante GitHub Pages. La publicación de la V5 depende de su integración en `main`.
 
 Repositorio:
 https://github.com/diara-ulead-grupo3/diara-grupo3
@@ -214,13 +275,13 @@ https://diara-ulead-grupo3.github.io/diara-grupo3/frontend/
 - La ausencia de actividad visible no demuestra que la obra se encuentre detenida.
 - No se calcula el avance contractual a partir de fotografías.
 - No se dispone de información suficiente para determinar la actividad fuera del horario de captura de la cámara.
-- Los demás módulos del equipo se encuentran en proceso de integración y validación.
+- Las visualizaciones y la galería ya se encuentran integradas. La validación final de todos los módulos sigue pendiente.
 - Las pruebas formales de accesibilidad y usabilidad con el público objetivo están pendientes.
 
 ## 10. Próximos pasos
 
-- Integrar las visualizaciones interactivas del equipo.
-- Integrar la galería fotográfica y el comparador de imágenes.
+- Verificar las visualizaciones interactivas integradas.
+- Validar la integración de la galería, el comparador y el nuevo recorrido.
 - Integrar el asistente y los canales de comunicación.
 - Mantener una identidad visual consistente entre todos los módulos.
 - Realizar pruebas formales de usabilidad con personas del público objetivo.
