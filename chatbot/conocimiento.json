@@ -1,0 +1,43 @@
+{
+  "saludo": "¡Hola! 👋 Soy el asistente ciudadano de dIAra. Puedo contarte sobre la obra, su estado del día, las alertas o cómo reportar una anomalía. ¿Qué necesitás saber?",
+  "respuesta_default": "No estoy seguro de entender tu pregunta. Probá con una de estas opciones:",
+  "reglas": [
+    {
+      "keywords": ["que es", "diara", "proyecto", "quienes son", "para que sirve"],
+      "respuesta": "dIAra es una plataforma de monitoreo ciudadano de obras públicas. Usamos una cámara fija de la Contraloría General de la República (CGR) que toma fotos diarias de la obra, y las analizamos con modelos de visión artificial (YOLO11s y Gemini) para detectar actividad, personas y maquinaria. Importante: la actividad detectada NO equivale al avance contractual de la obra."
+    },
+    {
+      "keywords": ["obra", "cual obra", "escuela", "limoncito", "donde"],
+      "respuesta": "La obra monitoreada es la Escuela Barrio Limoncito, ubicada en Cieneguita, Limón, Costa Rica. Las fotos provienen de una carpeta pública de la CGR en Google Drive."
+    },
+    {
+      "keywords": ["avance", "porcentaje", "cuanto lleva", "progreso"],
+      "respuesta": "No podemos medir el avance contractual porque no contamos con el plan de trabajo del contrato. Lo que sí mostramos es la actividad observada en las fotos: personas y maquinaria presentes por día. Eso indica presencia de trabajo, no avance de la obra."
+    },
+    {
+      "keywords": ["camara", "horario", "cuando toma", "fotos nocturnas"],
+      "respuesta": "La cámara toma fotos únicamente de 6 a. m. a 5 p. m., así que no es posible saber si hubo trabajo nocturno. Además, del 18 de abril de 2026 en adelante la cámara quedó invertida; las fotos se corrigen girándolas 180°."
+    },
+    {
+      "keywords": ["reportar", "denunciar", "anomalia", "queja", "contacto"],
+      "respuesta": "Para reportar una anomalía en la obra podés escribirnos por WhatsApp o acercarte a la Contraloría General de la República. También podés escanear el código QR de la plataforma, que te lleva directo a este asistente."
+    },
+    {
+      "keywords": ["datos", "fuente", "confiable", "reales", "simulados"],
+      "respuesta": "Los datos son REALES: provienen de fotos de la cámara dIAra de la CGR, procesadas por el Grupo 3 de LEAD University. Existe un archivo datos_demo.json con datos simulados, pero solo se usa para pruebas y está claramente identificado."
+    },
+    {
+      "keywords": ["modelo", "inteligencia artificial", "como analizan", "yolo", "gemini"],
+      "respuesta": "Cada foto se divide en 6 partes y se analiza con YOLO11s (modelo abierto de Ultralytics). Desde abril de 2026 también usamos Gemini para contar personas con mayor precisión; por eso cada día indica la fuente de sus conteos."
+    },
+    {
+      "keywords": ["lluvia", "clima"],
+      "respuesta": "El análisis diario incluye un campo lluvia_observada que indica si se detectó lluvia en las fotos de ese día."
+    },
+    {
+      "keywords": ["gracias", "listo", "perfecto", "ok"],
+      "respuesta": "¡Con gusto! Si tenés otra duda sobre la obra, escribime. 📷"
+    }
+  ],
+  "opciones_rapidas": ["Estado de hoy", "Última semana", "¿Qué es dIAra?", "Alertas", "Cómo reportar"]
+}
