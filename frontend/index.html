@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo ciudadano de seguimiento de obra pública"><title>dIAra | La obra, día a día</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../galeria/galeria.css"><script src="app.js" defer></script><script src="../galeria/modelo.js" defer></script><script src="../galeria/galeria.js" defer></script><link rel="stylesheet" href="../visualizaciones/visualizaciones.css"><script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8" defer></script><script src="../visualizaciones/comun.js" defer></script><script src="../visualizaciones/actividad.js" defer></script><script src="../visualizaciones/linea-tiempo.js" defer></script><script src="../visualizaciones/seguridad.js" defer></script><script src="recorrido.js" defer></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo ciudadano de seguimiento de obra pública"><title>dIAra | La obra, día a día</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../galeria/galeria.css"><script src="app.js" defer></script><script src="../galeria/modelo.js" defer></script><script src="../galeria/galeria.js" defer></script><link rel="stylesheet" href="../visualizaciones/visualizaciones.css"><script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8" defer></script><script src="../visualizaciones/comun.js" defer></script><script src="../visualizaciones/actividad.js" defer></script><script src="../visualizaciones/linea-tiempo.js" defer></script><script src="../visualizaciones/seguridad.js" defer></script><script src="recorrido.js" defer></script><script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script></head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top"><a class="brand" href="#inicio">
@@ -85,9 +85,35 @@
           title="Asistente ciudadano dIAra"
           loading="lazy"
           style="width:100%;height:680px;border:0;border-radius:14px;background:#fff;"></iframe>
-</div><div id="notificaciones" class="module"><p class="placeholder">Canales de comunicación pendientes de integración.</p></div></section>
+</div><div id="notificaciones" class="module">
+  <h2>Reportar una anomalía</h2>
+  <p>Escaneá este código QR con tu celular para abrir WhatsApp y reportar directamente a la Contraloría General de la República:</p>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:1rem;padding:2rem;">
+    <div id="qr-reportar"></div>
+    <p style="text-align:center;max-width:400px;font-size:0.9rem;color:#555;">
+      Al escanear, se abrirá WhatsApp con un mensaje pre-escrito listo para enviar.
+    </p>
+  </div>
+</div></section>
 <section data-view="transparencia" id="transparencia" hidden><div class="page-head"><h1>Fuentes y transparencia</h1></div><div class="panel"><h2>Origen de los datos</h2><p id="fuente-datos">Consultando…</p><a href="https://www.obrapublica.info/" target="_blank" rel="noopener noreferrer">Consultar plataforma de referencia ↗</a></div><div class="panel"><h2>Preguntas frecuentes</h2><details><summary>¿Actividad significa avance?</summary><p>No. El avance debe sustentarse con información contractual oficial.</p></details><details><summary>¿Qué significa un día sin datos?</summary><p>No hay registros disponibles para ese día; no se puede afirmar que la obra estuvo detenida.</p></details><details><summary>¿Es esta una plataforma oficial?</summary><p>No. Es un prototipo académico de LEAD University, Grupo 3.</p></details></div></section>
 
 <div class="help-area"><a class="floating-help" href="#chatbot" aria-label="Abrir asistente ciudadano"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9H4l2-4a9 9 0 1 1 15-5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>¿Necesita ayuda?</span></a></div>
-</main></div></body>
+</main></div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const qrContainer = document.getElementById('qr-reportar');
+    if (qrContainer && typeof QRCode !== 'undefined') {
+      const urlWhatsApp = 'https://wa.me/50622447000?text=Hola,%20quiero%20reportar%20una%20anomalía%20en%20la%20obra%20de%20la%20Escuela%20Barrio%20Limoncito';
+      new QRCode(qrContainer, {
+        text: urlWhatsApp,
+        width: 200,
+        height: 200,
+        colorDark: '#1a365d',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+  });
+</script>
+</body>
 </html>
