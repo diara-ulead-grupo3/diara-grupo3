@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente ciudadano · dIAra</title>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+  <main class="chat-contenedor">
+    <header class="chat-header">
+      <h1>🤖 Asistente ciudadano</h1>
+      <p class="subtitulo">Monitoreo de la Escuela Barrio Limoncito · dIAra</p>
+    </header>
+
+    <div id="mensajes" class="mensajes" aria-live="polite"></div>
+
+    <div id="opciones" class="opciones"></div>
+
+    <form id="form-chat" class="form-chat">
+      <input type="text" id="entrada" placeholder="Escribí tu pregunta..." autocomplete="off" required>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <script src="chatbot.js"></script>
+</body>
+</html>
