@@ -54,6 +54,7 @@
       leyenda: el('div', { class: 'dv-leyenda' }),
       barras: el('div', { class: 'dv-grafico', role: 'img' }),
       meses: el('div', { class: 'dv-grafico', role: 'img' }),
+      mesesNota: el('p', { class: 'dv-nota' }),
       tabla: el('div')
     };
     contenedor.append(
@@ -73,7 +74,8 @@
       el('section', { class: 'dv-bloque' },
         el('h3', { text: 'Evolución mes a mes' }),
         el('p', { class: 'dv-nota', text: 'Número de días de cada mes según lo observado. Permite ver si el uso mejora o empeora y cuánta evidencia hay en cada mes.' }),
-        ui.meses
+        ui.meses,
+        ui.mesesNota
       ),
       el('details', { class: 'dv-detalles', open: true },
         el('summary', { text: '¿Qué significa cada estado?' }),
@@ -185,7 +187,11 @@
     const c = V.colores();
     const colores = colorCat(c);
     const mesesUnicos = [...new Set(regs.map(r => r.fecha.slice(0, 7)))];
-    const etiqueta = m => V.fmtFecha(`${m}-01`, { month: 'short' }).replace('.', '') + (m.endsWith('-01') || m === mesesUnicos[0] ? ` ${m.slice(2, 4)}` : '');
+    // Un mes es incompleto cuando el periodo mostrado no cubre todos sus días (p. ej. julio de 2026 solo tiene 2).
+    const diasDelMes = m => new Date(Number(m.slice(0, 4)), Number(m.slice(5, 7)), 0).getDate();
+    const diasConRegistro = m => regs.filter(r => r.fecha.startsWith(m)).length;
+    const incompleto = m => diasConRegistro(m) < diasDelMes(m);
+    const etiqueta = m => V.fmtFecha(`${m}-01`, { month: 'short' }).replace('.', '') + (m.endsWith('-01') || m === mesesUnicos[0] ? ` ${m.slice(2, 4)}` : '') + (incompleto(m) ? '*' : '');
     const trazas = [];
     EQUIPOS.forEach((eq, i) => {
       CATEGORIAS.forEach(cg => {
@@ -193,7 +199,11 @@
         trazas.push({
           type: 'bar', name: cg.texto, x: mesesUnicos.map(etiqueta), y: vals, xaxis: i ? 'x2' : 'x', yaxis: i ? 'y2' : 'y',
           marker: { color: patron(cg.id) ? 'rgba(0,0,0,0)' : colores[cg.id], line: { color: c.fondo, width: 1 }, pattern: patron(cg.id, colores[cg.id]) },
-          hovertext: vals.map((v, j) => `<b>${eq.nombre} · ${V.fmtMes(mesesUnicos[j] + '-01')}</b><br>${cg.simbolo} ${cg.texto}: ${v} días`),
+          hovertext: vals.map((v, j) => {
+            const m = mesesUnicos[j], total = diasConRegistro(m);
+            return `<b>${eq.nombre} · ${V.fmtMes(m + '-01')}</b><br>${cg.simbolo} ${cg.texto}: ${v} de ${total} días (${pctDe(v, total)} %)`
+              + (incompleto(m) ? `<br><i>Mes incompleto: solo ${total} de ${diasDelMes(m)} días en el periodo</i>` : '');
+          }),
           hovertemplate: '%{hovertext}<extra></extra>'
         });
       });
@@ -214,6 +224,10 @@
     } else {
       Object.assign(layout, { xaxis: eje([0, 0.47], 'y'), yaxis: ejeY([0, 0.93], 'x'), xaxis2: eje([0.53, 1], 'y2'), yaxis2: ejeY([0, 0.93], 'x2') });
     }
+    const parciales = mesesUnicos.filter(incompleto);
+    if (ui.mesesNota) ui.mesesNota.textContent = parciales.length
+      ? `* Mes incompleto en el periodo mostrado: ${parciales.map(m => `${V.fmtMes(m + '-01')} (${diasConRegistro(m)} de ${diasDelMes(m)} días)`).join(', ')}. Compare esos meses por porcentaje, no por número de días.`
+      : '';
     ui.meses.setAttribute('aria-label', 'Columnas apiladas por mes para casco y chaleco. Los valores están en la tabla de datos.');
     return V.dibujar(ui.meses, trazas, layout);
   }
@@ -223,7 +237,8 @@
     const filas = [];
     meses.forEach(m => EQUIPOS.forEach(eq => {
       const c = contar(regs.filter(r => r.fecha.startsWith(m)), eq.campo);
-      filas.push([`${V.fmtMes(m + '-01')} · ${eq.nombre}`, ...CATEGORIAS.map(cg => String(c[cg.id]))]);
+      const total = regs.filter(r => r.fecha.startsWith(m)).length;
+      filas.push([`${V.fmtMes(m + '-01')} · ${eq.nombre}`, ...CATEGORIAS.map(cg => `${c[cg.id]} (${pctDe(c[cg.id], total)} %)`)]);
     }));
     ui.tabla.replaceChildren(V.tablaDatos('Días por estado de uso de equipo, por mes', ['Mes y equipo', ...CATEGORIAS.map(c => c.texto)], filas));
   }
