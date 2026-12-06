@@ -144,3 +144,9 @@ document.addEventListener('datosDiaraListos',e=>{
   $('hero-foto-texto').textContent=`Foto más reciente de la cámara · ${dateLabel(r.fecha)}, ${hora} · Fuente: dIAra (CGR)`;
   img.src=foto.url;
 });
+
+/* Accesos rápidos de Actividad: botones (no enlaces #) para no cambiar de página en el enrutador por hash. */
+document.addEventListener('click',e=>{const b=e.target.closest('.saltos [data-ir]');if(!b)return;
+  const destino=b.dataset.ir==='hitos'?document.querySelector('.dv-linea-hitos'):document.getElementById(b.dataset.ir);
+  if(!destino)return;destino.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  const foco=destino.querySelector('h2,h3');if(foco){foco.setAttribute('tabindex','-1');foco.focus({preventScroll:true});}});

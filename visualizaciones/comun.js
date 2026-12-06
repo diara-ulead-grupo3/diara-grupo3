@@ -201,7 +201,30 @@
     }, extra || {});
   }
 
+  // Textos de Plotly en español (la barra de herramientas venía en inglés).
+  const LOCALE_ES = {
+    moduleType: 'locale', name: 'es-dv',
+    dictionary: {
+      'Download plot as a png': 'Descargar el gráfico como imagen (PNG)',
+      'Download plot': 'Descargar el gráfico',
+      'Produced with Plotly.js': 'Hecho con Plotly.js',
+      'Double-click to zoom back out': 'Doble clic para volver al tamaño original',
+      'Reset axes': 'Restablecer ejes', 'Reset view': 'Restablecer vista',
+      'Toggle Spike Lines': 'Mostrar u ocultar guías', 'Autoscale': 'Escala automática',
+      'Zoom': 'Acercar', 'Pan': 'Desplazar', 'Zoom in': 'Acercar', 'Zoom out': 'Alejar'
+    },
+    format: {
+      days: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+      shortDays: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'],
+      months: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+      shortMonths: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+      date: '%d/%m/%Y', decimal: ',', thousands: '.'
+    }
+  };
+  let localeRegistrado = false;
+
   const CONFIG_PLOTLY = {
+    locale: 'es-dv',
     responsive: true,
     displaylogo: false,
     scrollZoom: false,
@@ -216,6 +239,7 @@
       div.replaceChildren(el('p', { class: 'dv-aviso', text: 'No fue posible cargar la biblioteca de gráficos (Plotly.js). Los mismos datos están disponibles en la tabla de abajo.' }));
       return Promise.resolve();
     }
+    if (!localeRegistrado) { try { window.Plotly.register(LOCALE_ES); } catch (e) { /* si falla, queda en inglés */ } localeRegistrado = true; }
     return window.Plotly.react(div, trazas, layout, CONFIG_PLOTLY).then(() => {
       if (alClic && !div.dataset.dvClic) {
         div.dataset.dvClic = '1';

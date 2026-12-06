@@ -281,3 +281,9 @@
   @media print {
     .dv-filtro, .dv-detalle-nav, .dv-acciones { display: none; }
   }
+/* Celular: las tablas se desplazan de lado en lugar de partir los encabezados letra por letra. */
+@media (max-width: 760px) {
+  .dv-tabla { width: max-content; min-width: 100%; }
+  .dv-tabla :is(th, td) { min-width: 6.5em; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  .dv-tabla :is(thead th, tbody th):first-child { min-width: 9em; }
+}

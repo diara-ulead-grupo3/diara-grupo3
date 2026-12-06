@@ -362,3 +362,12 @@ body.high-contrast .brand .logo circle {
         font-size: .96em;
     }
 }
+
+/* Accesos rápidos dentro de una página larga */
+.saltos{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin-top:12px}
+.saltos button{border:1px solid var(--line);background:#fff;color:var(--cgr-indigo);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.saltos button:hover{background:var(--cgr-indigo-suave)}
+body.high-contrast .saltos button{background:#101010;color:#ffdc70;border-color:#ffdc70}
+#grafico-actividad,#linea-tiempo,.dv-linea-hitos{scroll-margin-top:90px}
+/* Barra inferior en celular: los nombres no se parten (antes "Fotografía/s") */
+@media(max-width:760px){nav a span{overflow-wrap:normal;white-space:nowrap;font-size:.54em}}
