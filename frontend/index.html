@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo ciudadano de seguimiento de obra pública"><title>dIAra | La obra, día a día</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../galeria/galeria.css"><script src="app.js" defer></script><script src="../galeria/modelo.js" defer></script><script src="../galeria/galeria.js" defer></script><link rel="stylesheet" href="../visualizaciones/visualizaciones.css"><script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8" defer></script><script src="../visualizaciones/comun.js" defer></script><script src="../visualizaciones/actividad.js" defer></script><script src="../visualizaciones/linea-tiempo.js" defer></script><script src="../visualizaciones/seguridad.js" defer></script><script src="recorrido.js" defer></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo ciudadano de seguimiento de obra pública"><title>dIAra | La obra, día a día</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../galeria/galeria.css"><script src="app.js" defer></script><script src="../galeria/modelo.js" defer></script><script src="../galeria/galeria.js" defer></script><link rel="stylesheet" href="../visualizaciones/visualizaciones.css"><script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8" defer></script><script src="../visualizaciones/comun.js" defer></script><script src="../visualizaciones/actividad.js" defer></script><script src="../visualizaciones/linea-tiempo.js" defer></script><script src="../visualizaciones/seguridad.js" defer></script><script src="recorrido.js" defer></script><link rel="stylesheet" href="momentos.css"><script src="momentos.js" defer></script></head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top"><a class="brand" href="#inicio">
@@ -27,6 +27,33 @@
   <article><span>Días sin conclusión o sin fotos</span><strong id="dias-sin-datos">—</strong><p id="faltantes-contexto">Consultando registros…</p></article>
 </div>
 <div class="explain"><strong>Actividad detectada ≠ avance contractual</strong><p>Las detecciones de personas y maquinaria no permiten calcular cuánto se ha construido.</p><details><summary>¿Qué significa esto?</summary><p>Para conocer el avance contractual se necesita información oficial sobre el cronograma y la ejecución. Un día sin imágenes tampoco demuestra que la obra esté detenida.</p></details></div>
+
+
+<section class="momentos panel" aria-labelledby="momentos-titulo">
+    <h2 id="momentos-titulo">La obra en 6 momentos</h2>
+
+    <p class="momentos-intro">
+        Seis fechas para conocer la historia documentada
+        de la Escuela Barrio Limoncito.
+    </p>
+
+    <p class="momentos-instruccion">
+        Deslice las tarjetas para recorrer las fechas.
+    </p>
+
+    <div id="momentos-lista"
+         class="momentos-grid"
+         tabindex="0"
+         aria-label="Momentos del registro fotografico">
+        <p>Esperando los registros de la obra...</p>
+    </div>
+
+    <p class="muted momentos-nota">
+        Las fechas seleccionadas corresponden a registros de
+        la c&aacute;mara dIAra. No representan etapas oficiales
+        ni porcentajes de avance contractual.
+    </p>
+</section>
 
 <section class="recorrido panel" aria-labelledby="recorrido-titulo">
     <p class="eyebrow">Registro fotogr&aacute;fico</p>
