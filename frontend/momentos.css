@@ -1,0 +1,193 @@
+
+/* V6: narrativa fotografica */
+
+.momentos {
+    margin-top: 24px;
+    padding: clamp(16px, 3vw, 28px);
+    min-width: 0;
+}
+
+.momentos h2 {
+    margin: 0 0 10px;
+}
+
+.momentos-intro {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.momentos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.momento-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--white);
+}
+
+.momento-figure {
+    margin: 0;
+}
+
+.momento-imagen {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.momento-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.momento-imagen img.invertida {
+    transform: rotate(180deg);
+}
+
+.momento-imagen p {
+    text-align: center;
+    padding: 16px;
+}
+
+.momento-figure figcaption {
+    padding: 8px 14px;
+    color: var(--muted);
+    font-size: .8em;
+}
+
+.momento-contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px;
+}
+
+.momento-fecha {
+    font-size: .84em;
+    font-weight: 600;
+    color: var(--green);
+}
+
+.momento-contenido h3 {
+    margin: 8px 0;
+    font-size: 1.12em;
+}
+
+.momento-contenido p {
+    font-size: .92em;
+    line-height: 1.55;
+}
+
+.momento-evidencia {
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+}
+
+.momento-boton {
+    margin-top: auto;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--green);
+    padding: 10px 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.momento-boton:hover {
+    border-color: var(--green);
+}
+
+.momento-boton:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.momentos-grid:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 4px;
+}
+
+.momentos-nota {
+    margin-top: 18px;
+}
+
+.momentos-instruccion {
+    display: none;
+}
+
+.recorrido {
+    scroll-margin-top: 110px;
+}
+
+body.high-contrast .momento-card,
+body.high-contrast .momento-boton {
+    background: #171717;
+    color: #fff;
+    border-color: #ffdc70;
+}
+
+body.high-contrast .momento-fecha {
+    color: #ffdc70;
+}
+
+@media (max-width: 1100px) {
+    .momentos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .momentos-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 86%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 12px;
+    }
+
+    .momento-card {
+        scroll-snap-align: start;
+    }
+
+    .momentos-instruccion {
+        display: block;
+        font-size: .85em;
+        color: var(--muted);
+    }
+}
+
+
+/* Anotaciones sobre la calidad de las capturas */
+
+.momento-alerta {
+    display: block;
+    margin-top: 6px;
+    color: var(--cgr-naranja-texto);
+    font-size: 1em;
+}
+
+.momento-aclaracion {
+    margin: 5px 0 0;
+    line-height: 1.5;
+}
+
+body.high-contrast .momento-alerta {
+    color: #ffdc70;
+}

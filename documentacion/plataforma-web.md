@@ -55,7 +55,7 @@ En esta versión se realizaron ajustes para que la plataforma tuviera una identi
 
 Se cambió el lema a "La obra, día a día" y se incorporó un símbolo propio relacionado con infraestructura. Se simplificaron los textos, se eliminaron subtítulos redundantes y se redujeron algunos elementos decorativos.
 
-También se eliminó la etiqueta de prototipo académico del encabezado, conservando esta aclaración en el pie de página y en la sección de fuentes.
+También se eliminó la etiqueta de prototipo académico del encabezado, conservando esta aclaración en la sección de fuentes.
 
 El acceso al asistente se trasladó al final del contenido para evitar que quedara encima de las fotografías, los gráficos y otros controles, especialmente en dispositivos móviles.
 
@@ -87,6 +87,57 @@ Se mantiene la aclaración de que los cambios visibles en las fotografías no re
 | `frontend/styles.css` | Estilos del recorrido, accesibilidad y ajustes visuales. |
 | `frontend/app.js` | Actualización del lema y aviso de procedencia. |
 | `frontend/recorrido.js` | Nuevo componente de exploración fotográfica. |
+
+
+
+### Versión 6
+
+#### La obra en 6 momentos
+
+Como complemento al recorrido fotográfico de la V5, se incorporó una narrativa visual inspirada en el trabajo de Pablo Robles sobre el volcán Poás publicado en La Nación.
+
+La nueva sección presenta seis fechas seleccionadas del registro real de la Escuela Barrio Limoncito, acompañadas de fotografías y anotaciones que permiten comprender el periodo monitoreado.
+
+| Fecha | Momento |
+|---|---|
+| 11/09/2025 | Primer registro |
+| 06/11/2025 | Problemas de visibilidad |
+| 11/02/2026 | Actividad observada |
+| 31/03/2026 | Actividad constructiva |
+| 18/04/2026 | Cambio de orientación |
+| 02/07/2026 | Último registro del periodo revisado |
+
+Las tarjetas permiten consultar la fecha, hora, fuente, estado del día y cantidad de fotografías aptas para análisis.
+
+Se incorporaron anotaciones específicas para explicar las limitaciones de calidad de las imágenes. Por ejemplo, la fotografía sobreexpuesta del 6 de noviembre se conserva como evidencia de los problemas de visibilidad de la cámara.
+
+En dispositivos móviles, las tarjetas pueden recorrerse mediante desplazamiento horizontal. Cada tarjeta permite acceder directamente a su fecha en el recorrido fotográfico de la V5.
+
+Ambas funcionalidades se complementan: la V6 ofrece una narrativa guiada y la V5 permite explorar libremente los registros diarios.
+
+Las fechas seleccionadas no representan etapas oficiales de construcción ni porcentajes de avance contractual.
+
+#### Archivos incorporados
+
+| Archivo | Función |
+|---|---|
+| `frontend/momentos.js` | Selección de fotografías, anotaciones e interacción. |
+| `frontend/momentos.css` | Distribución adaptable y estilos de las tarjetas. |
+| `frontend/index.html` | Integración de la nueva sección. |
+
+#### Pruebas funcionales
+
+| Prueba | Resultado |
+|---|---|
+| Carga de las seis fotografías reales | Correcto |
+| Orden cronológico y anotaciones | Correcto |
+| Advertencias de calidad de las imágenes | Correcto |
+| Sincronización con el recorrido deslizante | Correcto |
+| Desplazamiento horizontal en celular | Correcto |
+| Texto grande y alto contraste | Correcto |
+| Funcionamiento del recorrido original | Correcto |
+
+Estas pruebas corresponden a una revisión funcional interna. La mejora no sustituye la iteración requerida a partir de las pruebas formales con usuarios.
 
 
 ## 4. Principios de visualización aplicados
@@ -260,7 +311,7 @@ La identidad visual de la CGR se incorporó mediante el Pull Request #8. Posteri
 
 Para desarrollar la V5 se creó la rama `frontend-v5` desde `origin/main`, conservando los cambios previamente integrados por los demás integrantes.
 
-La plataforma cuenta con publicación mediante GitHub Pages. La publicación de la V5 depende de su integración en `main`.
+La plataforma cuenta con publicación mediante GitHub Pages. La V5 fue integrada en `main` mediante el Pull Request #14.
 
 Repositorio:
 https://github.com/diara-ulead-grupo3/diara-grupo3
