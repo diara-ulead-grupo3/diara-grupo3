@@ -44,3 +44,7 @@ body.high-contrast .evidencia-imagen { background:var(--white); }
   #galeria-fotos,#comparador-fotos { padding:14px; }
   #evidencia-dialogo { padding:14px; max-height:92dvh; }
 }
+
+/* Leyenda de las tarjetas (prueba de usabilidad del 9-dic) */
+.evidencia-leyenda{font-size:.9em;color:var(--muted,#364c63);margin:.2rem 0 .8rem}
+#comparar-antes-fecha,#comparar-despues-fecha{max-width:100%}

@@ -80,3 +80,12 @@ El cierre del informe final sigue dependiendo de la nueva sesión con personas u
 Se integró `main` en el commit `0134aff`, cuya base incluye el PR #12 de visualizaciones y la plataforma con estilo CGR. El único conflicto estaba en la cabecera HTML: se conservaron las fuentes, recursos y scripts del equipo, además de los tres recursos de la galería.
 
 En Chrome se verificó el recorrido Actividad → línea de tiempo → 11-feb-2026 → «Ver fotografías de este día»: la galería abrió en esa fecha con las 40 capturas del catálogo. Se repitieron las comprobaciones de ampliación real de Drive a 1600 píxeles, orientación, día sin fotos, alto contraste y vista móvil de 390 × 844 sin desbordamiento horizontal. No se observaron errores de consola en ese flujo. Las ocho pruebas automáticas vuelven a pasar con el catálogo actualizado.
+
+## Cambios por la prueba de usabilidad del 9-dic-2026
+
+A partir de los hallazgos de `pruebas/hallazgos-prueba-2026-12-09.md` (13-dic):
+
+- **Comparador (hallazgo 1):** el día de antes y el de después se eligen en una lista que solo contiene los 293 días con fotos, agrupados por mes y con la cantidad de fotos de cada día. Antes era un calendario del navegador que permitía elegir días vacíos. Al cambiar de día se propone la primera foto nítida, no la primera del día (que suele ser oscura). Funciones nuevas en `galeria/modelo.js`: `fechasConFotos`.
+- **Tarjetas bajo las fotos (hallazgo 3):** la calidad se muestra en lenguaje ciudadano («✓ Foto nítida: se ve bien» o «⚠ Foto con problemas: borrosa…») en vez de «Calidad apta según control automático», y una leyenda sobre la cuadrícula explica qué muestra cada tarjeta. Función nueva: `etiquetaCalidad`.
+- Las pruebas automáticas pasan de 8 a 10 (`pruebas/galeria.test.cjs`). Verificado en 390 × 844 y 1280 × 900 sin errores de consola.
+- Estado: **implementado, pendiente de validar con usuarios** (repetir la tarea 2.4).

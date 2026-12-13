@@ -117,6 +117,10 @@ Para saber cuál modelo acierta, una persona del grupo contó a mano las persona
 2. El modelo abierto decide el estado del día en todas las fotos.
 3. Gemini analiza solo una muestra de fotos que ya pasaron el filtro, para los detalles que el modelo abierto no ve.
 
+### Verificación después de integrar los cambios del equipo (13-dic-2026)
+
+Con `main` en el commit `9798e2c` (V6 + botón «Volver arriba»): el workflow sigue corriendo solo varias veces al día (última actualización 13-dic 08:57 UTC); `datos_limoncito.json` tiene 295 días con los mismos cinco estados (134 / 45 / 7 / 107 / 2), `fotos_limoncito.json` 6.575 fotos y `alertas_limoncito.json` 7 alertas; los scripts y el workflow no cambiaron; la plataforma publicada carga los tres archivos y la galería muestra las fotos de Drive. Repetir esta verificación al integrar la V7.
+
 ## 7. Alertas (`data/alertas_limoncito.json`)
 
 **Para el equipo dIAra (mantenimiento de la cámara):**

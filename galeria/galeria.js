@@ -46,7 +46,7 @@
 
   function pieFoto(foto) {
     const pie = crear('figcaption');
-    pie.append(crear('strong', momento(foto)), crear('p', M.calidadTexto(foto), 'evidencia-calidad'));
+    pie.append(crear('strong', momento(foto)), crear('p', M.etiquetaCalidad(foto), 'evidencia-calidad'));
     if (foto.invertida) pie.append(crear('p', 'Orientación corregida: giro de 180°.', 'muted'));
     const url = foto.url_grande || foto.url;
     if (url) {
@@ -98,18 +98,39 @@
     byId('evidencia-foto-siguiente').disabled = indiceAmpliado === filtradas.length - 1;
   }
 
+  // El comparador ofrece solo días con fotos, agrupados por mes (antes era un calendario
+  // que permitía elegir días vacíos; hallazgo 1 de la prueba del 9-dic).
+  function llenarFechas(select) {
+    select.replaceChildren();
+    let grupo = null, mesActual = '';
+    for (const { fecha, cantidad } of M.fechasConFotos(fotos)) {
+      const mes = fecha.slice(0, 7);
+      if (mes !== mesActual) {
+        mesActual = mes;
+        grupo = document.createElement('optgroup');
+        const nombre = new Date(`${mes}-15T12:00:00Z`).toLocaleDateString('es-CR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+        grupo.label = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+        select.append(grupo);
+      }
+      const dia = new Date(`${fecha}T12:00:00Z`).toLocaleDateString('es-CR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+      const opcion = crear('option', `${dia} · ${cantidad} ${cantidad === 1 ? 'foto' : 'fotos'}`);
+      opcion.value = fecha;
+      grupo.append(opcion);
+    }
+  }
+
   function opcionesHora(lado) {
     const select = byId(`comparar-${lado}-foto`);
-    const anteriores = select.value;
     const delDia = M.filtrar(fotos, byId(`comparar-${lado}-fecha`).value);
     select.replaceChildren();
     delDia.forEach((f, i) => {
-      const opcion = crear('option', `${f.hora} · ${M.calidadTexto(f)}`);
+      const opcion = crear('option', `${f.hora.slice(0, 5)} · ${M.etiquetaCalidad(f)}`);
       opcion.value = String(i);
       select.append(opcion);
     });
     select.disabled = !delDia.length;
-    if (delDia.length && Number(anteriores) < delDia.length) select.value = anteriores || '0';
+    // Al cambiar de día se propone la primera foto nítida, no la primera del día (que suele ser oscura).
+    if (delDia.length) select.value = String(Math.max(0, delDia.findIndex(f => f.usable)));
     return delDia;
   }
 
@@ -126,7 +147,7 @@
       mensaje.textContent = 'El momento «Antes» debe ser anterior al momento «Después». Puede comparar dos horas del mismo día.';
       return;
     }
-    mensaje.textContent = 'Comparación de dos capturas. Los cambios visibles no permiten calcular avance contractual.';
+    mensaje.textContent = 'Fotos lado a lado. Los cambios que se ven no permiten calcular cuánto ha avanzado la obra.';
     elegidas.forEach((foto, i) => {
       const figura = crear('figure', '', 'evidencia-tarjeta');
       figura.append(crear('h3', i ? 'Después' : 'Antes'), imagen(foto, true), pieFoto(foto));
@@ -174,11 +195,10 @@
       if (!fotos.length) { byId('evidencia-resultado').textContent = 'El catálogo no contiene fotografías disponibles.'; return; }
       const primera = fotos[0].fecha, ultima = fotos.at(-1).fecha;
       byId('evidencia-fecha').value = M.fechaValida(fechaPendiente) ? fechaPendiente : ultima;
+      byId('evidencia-fecha').min = primera; byId('evidencia-fecha').max = ultima;
+      for (const lado of ['antes', 'despues']) llenarFechas(byId(`comparar-${lado}-fecha`));
       byId('comparar-antes-fecha').value = primera;
       byId('comparar-despues-fecha').value = ultima;
-      for (const id of ['evidencia-fecha', 'comparar-antes-fecha', 'comparar-despues-fecha']) {
-        byId(id).min = primera; byId(id).max = ultima;
-      }
       mostrarGaleria();
       opcionesHora('antes'); opcionesHora('despues'); mostrarComparacion();
     } catch (error) {
@@ -202,7 +222,9 @@
           <option value="limitadas">Calidad limitada</option></select></label>
       </fieldset>
       <p>Las fotos pueden corresponder a distintas horas del mismo día. La hora es la indicada por la cámara; el catálogo no informa su zona horaria. La calidad es una evaluación automática, no una certificación de seguridad.</p>
-      <p id="evidencia-resultado" role="status"></p><div id="evidencia-grid" class="evidencia-grid"></div>
+      <p id="evidencia-resultado" role="status"></p>
+      <p class="evidencia-leyenda">Debajo de cada foto verá la fecha y la hora, si la foto se ve bien (✓) o tiene problemas (⚠) según una revisión automática, y un enlace a la foto original.</p>
+      <div id="evidencia-grid" class="evidencia-grid"></div>
       <div class="evidencia-paginacion" aria-label="Páginas de fotografías">
         <button id="evidencia-anterior" class="quiet" type="button" disabled>Página anterior</button>
         <span id="evidencia-pagina" role="status"></span>
@@ -216,12 +238,12 @@
           <span id="evidencia-posicion" role="status"></span><button id="evidencia-foto-siguiente" class="quiet" type="button">Foto siguiente</button></div>
       </dialog>`;
     byId('comparador-fotos').innerHTML = `
-      <h2>Compare antes y después</h2><p>Elija fecha y hora para cada captura. Una imagen borrosa o ausente no demuestra inactividad. Las fotos no permiten calcular porcentajes de avance contractual.</p>
+      <h2>Compare antes y después</h2><p>Elija dos días y una hora de cada uno para ver las fotos lado a lado. Solo aparecen los días que tienen fotos. Las fotos muestran cambios visibles, pero no permiten calcular cuánto ha avanzado la obra.</p>
       <fieldset id="comparar-controles" class="evidencia-controles" disabled><legend>Seleccionar dos momentos</legend>
-        <div><h3>Antes</h3><label>Fecha de antes <input id="comparar-antes-fecha" type="date"></label>
-          <label>Fotografía de antes <select id="comparar-antes-foto"></select></label></div>
-        <div><h3>Después</h3><label>Fecha de después <input id="comparar-despues-fecha" type="date"></label>
-          <label>Fotografía de después <select id="comparar-despues-foto"></select></label></div>
+        <div><h3>Antes</h3><label>Día de antes <select id="comparar-antes-fecha"></select></label>
+          <label>Hora de antes <select id="comparar-antes-foto"></select></label></div>
+        <div><h3>Después</h3><label>Día de después <select id="comparar-despues-fecha"></select></label>
+          <label>Hora de después <select id="comparar-despues-foto"></select></label></div>
       </fieldset><p id="comparar-estado" role="status"></p><div id="evidencia-comparacion" class="evidencia-comparacion"></div>`;
     controles();
     document.addEventListener('diaraVistaActiva', e => { if (e.detail === 'galeria') cargar(); });

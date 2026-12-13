@@ -50,3 +50,13 @@ test('datos ausentes o enlaces ejecutables no se convierten en fotos o enlaces v
 test('una foto no usable siempre se comunica como calidad limitada', () => {
   assert.match(M.calidadTexto({ usable: false, motivo_texto: 'muy oscura' }), /Calidad limitada: muy oscura/);
 });
+
+test('etiqueta de calidad en lenguaje ciudadano', () => {
+  assert.match(M.etiquetaCalidad({ usable: true }), /Foto nítida/);
+  assert.match(M.etiquetaCalidad({ usable: false, motivo_texto: 'muy oscura' }), /Foto con problemas: muy oscura/);
+});
+
+test('el comparador solo ofrece fechas con fotos, en orden y con su cantidad', () => {
+  const fotos = [{ fecha: '2026-02-11' }, { fecha: '2025-09-12' }, { fecha: '2026-02-11' }];
+  assert.deepEqual(M.fechasConFotos(fotos), [{ fecha: '2025-09-12', cantidad: 1 }, { fecha: '2026-02-11', cantidad: 2 }]);
+});

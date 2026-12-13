@@ -26,3 +26,17 @@ Con un solo participante los hallazgos son **indicativos**, no concluyentes. Dur
 - **Recomendada:** hallazgo 1, que el comparador ofrezca solo fechas con fotos. Es concreta y se valida repitiendo la tarea 2.4.
 - **Rápida adicional:** hallazgo 5, botón "Volver arriba".
 - Cada corrección se marcará como "implementada" y solo pasará a "validada" cuando se repita la tarea con un usuario.
+
+## Estado de las mejoras (13-dic-2026)
+
+| # | Mejora | Estado |
+|---|---|---|
+| 1 | Comparador solo con días que tienen fotos | Implementada (PR del 13-dic); pendiente de validar con usuarios |
+| 2 | Controles de Actividad más claros | Pendiente (Guadalupe) |
+| 3 | Tarjetas de las fotos en lenguaje claro, con leyenda | Implementada (PR del 13-dic); pendiente de validar con usuarios |
+| 4 | Gráficos más simples, con frase de respuesta | Pendiente (Guadalupe) |
+| 5 | Botón «Volver arriba» | Implementada por Allan (`9798e2c`, 13-dic); pendiente de validar |
+| 6 | Destacar si hubo trabajo por encima de los conteos | En la V7 de Reychell |
+| 7 | Más protagonismo al calendario | En la V7 de Reychell |
+
+Además se corrigió el texto del QR de WhatsApp y la respuesta del asistente sobre cómo reportar: ahora dicen que es un canal de prueba del prototipo académico, no un canal oficial de la Contraloría, y remiten a www.cgr.go.cr para denuncias formales.
