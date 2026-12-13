@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo ciudadano de seguimiento de obra pública"><title>dIAra | La obra, día a día</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../galeria/galeria.css"><script src="app.js" defer></script><script src="../galeria/modelo.js" defer></script><script src="../galeria/galeria.js" defer></script><link rel="stylesheet" href="../visualizaciones/visualizaciones.css"><script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8" defer></script><script src="../visualizaciones/comun.js" defer></script><script src="../visualizaciones/actividad.js" defer></script><script src="../visualizaciones/linea-tiempo.js" defer></script><script src="../visualizaciones/seguridad.js" defer></script><script src="recorrido.js" defer></script><link rel="stylesheet" href="momentos.css"><script src="momentos.js" defer></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prototipo ciudadano de seguimiento de obra pública"><title>dIAra | La obra, día a día</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="../galeria/galeria.css"><script src="app.js" defer></script><script src="../galeria/modelo.js" defer></script><script src="../galeria/galeria.js" defer></script><link rel="stylesheet" href="../visualizaciones/visualizaciones.css"><script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8" defer></script><script src="../visualizaciones/comun.js" defer></script><script src="../visualizaciones/actividad.js" defer></script><script src="../visualizaciones/linea-tiempo.js" defer></script><script src="../visualizaciones/seguridad.js" defer></script><script src="recorrido.js" defer></script><link rel="stylesheet" href="momentos.css"><script src="momentos.js" defer></script>
+<style>
+  #btn-volver-arriba{position:fixed;right:24px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--cgr-indigo);color:#fff;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 18px #384a9933;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s;z-index:50}
+  #btn-volver-arriba.visible{opacity:1;visibility:visible;transform:none}
+  #btn-volver-arriba:hover{background:var(--cgr-indigo-oscuro)}
+  #btn-volver-arriba svg{width:24px;height:24px}
+  body.high-contrast #btn-volver-arriba{background:#ffdc70;color:#101010}
+  @media(max-width:760px){#btn-volver-arriba{right:14px;bottom:90px}}
+  @media(prefers-reduced-motion:reduce){#btn-volver-arriba{transition:none}}
+</style>
+</head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header class="top"><a class="brand" href="#inicio">
@@ -128,5 +138,25 @@
 <section data-view="transparencia" id="transparencia" hidden><div class="page-head"><h1>Fuentes y transparencia</h1></div><div class="panel"><h2>Origen de los datos</h2><p id="fuente-datos">Consultando…</p><a href="https://www.obrapublica.info/" target="_blank" rel="noopener noreferrer">Consultar plataforma de referencia ↗</a></div><div class="panel"><h2>Preguntas frecuentes</h2><details><summary>¿Actividad significa avance?</summary><p>No. El avance debe sustentarse con información contractual oficial.</p></details><details><summary>¿Qué significa un día sin datos?</summary><p>No hay registros disponibles para ese día; no se puede afirmar que la obra estuvo detenida.</p></details><details><summary>¿Es esta una plataforma oficial?</summary><p>No. Es un prototipo académico de LEAD University, Grupo 3.</p></details></div></section>
 
 <div class="help-area"><a class="floating-help" href="#chatbot" aria-label="Abrir asistente ciudadano"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9H4l2-4a9 9 0 1 1 15-5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><span>¿Necesita ayuda?</span></a></div>
-</main></div></body>
+</main></div>
+<button id="btn-volver-arriba" type="button" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+<script>
+(function(){
+  var btn=document.getElementById('btn-volver-arriba');
+  if(!btn)return;
+  function onScroll(){
+    var st=window.pageYOffset||document.documentElement.scrollTop;
+    if(st>300){btn.classList.add('visible');}else{btn.classList.remove('visible');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+</body>
 </html>
