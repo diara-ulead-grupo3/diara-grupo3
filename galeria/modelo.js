@@ -27,7 +27,16 @@
   const anterior = (a, b) => Boolean(a && b && `${a.fecha}T${a.hora}` < `${b.fecha}T${b.hora}`);
   const calidadTexto = foto => foto.usable ? 'Calidad apta según control automático' :
     `Calidad limitada: ${foto.motivo_texto || foto.motivo || 'sin detalle disponible'}`;
-  const modelo = { fechaValida, urlSegura, ordenar, leerFotos, filtrar, pagina, anterior, calidadTexto };
+  // Etiqueta en lenguaje ciudadano (prueba de usabilidad del 9-dic: «Calidad apta…» no se entendía).
+  const etiquetaCalidad = foto => foto.usable ? '✓ Foto nítida: se ve bien' :
+    `⚠ Foto con problemas: ${foto.motivo_texto || foto.motivo || 'sin detalle'}`;
+  // Fechas que sí tienen fotos, en orden, con su cantidad (el comparador solo ofrece estas).
+  const fechasConFotos = fotos => {
+    const conteo = new Map();
+    for (const f of fotos) conteo.set(f.fecha, (conteo.get(f.fecha) || 0) + 1);
+    return [...conteo].sort((a, b) => a[0].localeCompare(b[0])).map(([fecha, cantidad]) => ({ fecha, cantidad }));
+  };
+  const modelo = { fechaValida, urlSegura, ordenar, leerFotos, filtrar, pagina, anterior, calidadTexto, etiquetaCalidad, fechasConFotos };
   if (typeof module !== 'undefined' && module.exports) module.exports = modelo;
   else root.DiaraGaleriaModelo = modelo;
 })(typeof window === 'undefined' ? globalThis : window);
