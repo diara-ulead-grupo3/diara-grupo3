@@ -7,8 +7,8 @@
     const estados = {
         con_actividad: 'Con actividad',
         con_actividad_baja_calidad: 'Con actividad (fotos de baja calidad)',
-        sin_actividad_visible: 'Sin actividad visible',
-        no_se_puede_saber: 'No se puede saber',
+        sin_actividad_visible: 'No se observ\u00f3 trabajo en las im\u00e1genes',
+        no_se_puede_saber: 'No hay evidencia suficiente',
         sin_datos: 'Sin datos (sin fotos)'
     };
 
@@ -94,6 +94,7 @@
         };
 
         mensaje('Cargando fotograf\u00eda...');
+        img.referrerPolicy = 'no-referrer';
         img.src = foto.url;
     }
 
@@ -125,7 +126,7 @@
 
         el('recorrido-anterior').disabled = indice === 0;
         el('recorrido-siguiente').disabled = indice === dias.length - 1;
-        el('recorrido-galeria').disabled = false;
+        el('recorrido-galeria').disabled = !(Number(dia.n_fotos) > 0 || (dia.fotografias || []).length > 0);
 
         clearTimeout(temporizador);
         const version = ++revision;

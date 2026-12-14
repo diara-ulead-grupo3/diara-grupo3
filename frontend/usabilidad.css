@@ -1,0 +1,103 @@
+
+/* V7: mejoras derivadas de las pruebas de usabilidad */
+
+.v7-ir-calendario {
+    border: 0;
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.v7-saltos {
+    flex-direction: row;
+    margin: 20px 0;
+}
+
+#calendario-inicio,
+#historia-obra,
+#recorrido-obra {
+    scroll-margin-top: 110px;
+}
+
+#calendario-inicio .calendar-head,
+#calendario-inicio .calendar-week,
+#calendario-inicio .days.calendar {
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#calendario-inicio .calendar-legend {
+    justify-content: center;
+}
+
+#calendario-inicio .days.calendar button {
+    min-height: 52px;
+}
+
+#detalle-dialogo {
+    width: min(600px, calc(100% - 28px));
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding: clamp(16px, 4vw, 26px);
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    font: inherit;
+}
+
+#detalle-dialogo::backdrop {
+    background: rgba(15, 23, 42, .62);
+}
+
+.v7-dialogo-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.v7-dialogo-cabecera h2 {
+    margin: 0;
+}
+
+.v7-estado-dia {
+    display: block;
+    color: var(--green);
+    font-size: 1.15em;
+}
+
+.v7-ver-fotos {
+    width: 100%;
+    font-weight: 650;
+    color: var(--green);
+}
+
+.v7-mas-detalles {
+    padding: 14px 0;
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+body.high-contrast #detalle-dialogo {
+    background: #171717;
+    color: white;
+    border: 2px solid #ffdc70;
+}
+
+@media (max-width: 760px) {
+    .v7-saltos button {
+        flex: 1 1 auto;
+    }
+
+    #calendario-inicio .days.calendar button {
+        min-height: 44px;
+    }
+
+    #detalle-dialogo {
+        max-height: 85dvh;
+    }
+}
