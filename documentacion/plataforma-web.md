@@ -195,6 +195,14 @@ Durante las pruebas se identificó un problema de carga de imágenes en Inicio. 
 Estas comprobaciones corresponden a pruebas funcionales internas realizadas durante la implementación. La validación posterior con usuarios permitirá determinar si las mejoras reducen las dificultades identificadas inicialmente.
 
 
+#### Ajuste complementario de la versión móvil
+
+Durante la revisión final de las visualizaciones se ajustó la distribución de la narrativa de seis momentos.
+
+En celular, cada tarjeta ocupa el ancho disponible para facilitar su lectura individual y el desplazamiento horizontal.
+
+Archivo actualizado: `frontend/momentos.css`.
+
 ## 4. Principios de visualización aplicados
 
 ### Jerarquía visual
