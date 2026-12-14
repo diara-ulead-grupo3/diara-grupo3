@@ -27,7 +27,7 @@ Con un solo participante los hallazgos son **indicativos**, no concluyentes. Dur
 - **Rápida adicional:** hallazgo 5, botón "Volver arriba".
 - Cada corrección se marcará como "implementada" y solo pasará a "validada" cuando se repita la tarea con un usuario.
 
-## Estado de las mejoras (13-dic-2026)
+## Estado de las mejoras (14-dic-2026)
 
 | # | Mejora | Estado |
 |---|---|---|
@@ -36,7 +36,26 @@ Con un solo participante los hallazgos son **indicativos**, no concluyentes. Dur
 | 3 | Tarjetas de las fotos en lenguaje claro, con leyenda | Implementada (PR del 13-dic); pendiente de validar con usuarios |
 | 4 | Gráficos más simples, con frase de respuesta | Pendiente (Guadalupe) |
 | 5 | Botón «Volver arriba» | Implementada por Allan (`9798e2c`, 13-dic); pendiente de validar |
-| 6 | Destacar si hubo trabajo por encima de los conteos | En la V7 de Reychell |
-| 7 | Más protagonismo al calendario | En la V7 de Reychell |
+| 6 | Destacar si hubo trabajo por encima de los conteos | Implementada en V7 (PR #20); comprobación funcional interna realizada; pendiente de validar con usuarios |
+| 7 | Más protagonismo al calendario | Implementada en V7 (PR #20); calendario priorizado y resumen diario interactivo; pendiente de validar con usuarios |
 
 Además se corrigió el texto del QR de WhatsApp y la respuesta del asistente sobre cómo reportar: ahora dicen que es un canal de prueba del prototipo académico, no un canal oficial de la Contraloría, y remiten a www.cgr.go.cr para denuncias formales.
+
+
+## Mejoras de la plataforma web (V7)
+
+El 14 de diciembre se integró el PR #20, que complementa las correcciones anteriores mediante:
+
+- Reorganización de Inicio para dar mayor prioridad al calendario.
+- Indicadores y textos en lenguaje sencillo.
+- Accesos rápidos que complementan el botón Volver arriba.
+- Diferenciación entre fechas con fotografías, sin fotografías y sin registros.
+- Ventana emergente con el resumen del día y acceso a las fotografías.
+- Información detallada disponible de manera opcional.
+- Instrucciones más claras para el recorrido fotográfico.
+
+Se realizaron comprobaciones funcionales internas, incluyendo consultas de fechas con y sin fotografías, navegación hacia la galería, alto contraste y adaptación móvil.
+
+Estas comprobaciones no sustituyen una nueva prueba con usuarios. No se presentan tiempos ni resultados de una segunda evaluación que todavía no se ha realizado.
+
+Documentación complementaria: `documentacion/plataforma-web.md`, sección Versión 7.

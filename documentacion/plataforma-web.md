@@ -366,7 +366,18 @@ La identidad visual de la CGR se incorporó mediante el Pull Request #8. Posteri
 
 Para desarrollar la V5 se creó la rama `frontend-v5` desde `origin/main`, conservando los cambios previamente integrados por los demás integrantes.
 
-La plataforma cuenta con publicación mediante GitHub Pages. La V5 fue integrada en `main` mediante el Pull Request #14.
+La plataforma cuenta con publicación mediante GitHub Pages.
+
+Las principales versiones finales se integraron mediante los siguientes Pull Requests:
+
+| Versión | Pull Request | Mejora |
+|---|---|---|
+| V5 | #14 | Recorrido fotográfico interactivo |
+| V6 | #17 | Narrativa visual de seis momentos |
+| Mejoras del equipo | #19 | Comparador, etiquetas de calidad y aclaración del canal de WhatsApp |
+| V7 | #20 | Iteración basada en las pruebas de usabilidad |
+
+La V7 fue integrada en `main` el 14 de diciembre de 2026.
 
 Repositorio:
 https://github.com/diara-ulead-grupo3/diara-grupo3
@@ -377,22 +388,30 @@ https://diara-ulead-grupo3.github.io/diara-grupo3/frontend/
 ## 9. Limitaciones actuales
 
 - La información depende de la disponibilidad y calidad de las fotografías capturadas por la cámara.
-- Los datos se obtienen mediante el procesamiento de imágenes, por lo que pueden existir errores o limitaciones en las detecciones.
+- Los modelos de inteligencia artificial pueden presentar errores en sus detecciones.
 - La ausencia de actividad visible no demuestra que la obra se encuentre detenida.
-- No se calcula el avance contractual a partir de fotografías.
-- No se dispone de información suficiente para determinar la actividad fuera del horario de captura de la cámara.
-- Las visualizaciones y la galería ya se encuentran integradas. La validación final de todos los módulos sigue pendiente.
-- Las pruebas formales de accesibilidad y usabilidad con el público objetivo están pendientes.
+- Las fotografías no permiten calcular el avance contractual.
+- No se puede determinar la actividad fuera del horario de captura de la cámara.
+- El asistente y el canal de WhatsApp forman parte de un prototipo académico, no de un servicio oficial de la CGR.
+- La prueba de usabilidad del 9 de diciembre se realizó con una persona invitada, por lo que sus resultados son indicativos y no generalizables.
+- Las mejoras de la V7 fueron comprobadas mediante pruebas funcionales internas. Queda pendiente repetir las tareas con usuarios para evaluar su impacto.
+- La accesibilidad se revisó mediante pruebas internas de texto grande, alto contraste y adaptación móvil. Esto no constituye una certificación formal de accesibilidad.
 
-## 10. Próximos pasos
+## 10. Estado final y próximos pasos
 
-- Verificar las visualizaciones interactivas integradas.
-- Validar la integración de la galería, el comparador y el nuevo recorrido.
-- Integrar el asistente y los canales de comunicación.
-- Mantener una identidad visual consistente entre todos los módulos.
-- Realizar pruebas formales de usabilidad con personas del público objetivo.
-- Implementar mejoras a partir de los resultados obtenidos.
-- Validar y publicar la versión final integrada del proyecto.
+La plataforma web cuenta con datos reales, actualización automatizada, visualizaciones interactivas, calendario, galería fotográfica, comparador, recorrido temporal y asistente ciudadano.
+
+Las versiones V5, V6 y V7 se encuentran integradas en la rama principal. La V7 incorpora mejoras derivadas de los hallazgos de usabilidad, dando prioridad a la comprensión del ciudadano y reduciendo la cantidad de información presentada de forma simultánea.
+
+Como actividades de cierre y mejora futura se identifican:
+
+- Verificar la carga de datos y el funcionamiento de todos los módulos en la versión publicada.
+- Coordinar las correcciones pendientes de los demás módulos.
+- Repetir las tareas de usabilidad con usuarios para evaluar las mejoras implementadas.
+- Ampliar la cantidad y diversidad de participantes en futuras evaluaciones.
+- Mantener la automatización y verificar la disponibilidad de las fuentes.
+- Incorporar información contractual oficial si se dispone de una fuente autorizada.
+- Consolidar la documentación y los entregables finales del proyecto.
 
 ## 11. Conclusión
 
