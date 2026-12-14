@@ -160,6 +160,7 @@
                     );
                 });
 
+                img.referrerPolicy = 'no-referrer';
                 img.src = foto.url;
 
                 visor.append(img);

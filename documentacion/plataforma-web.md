@@ -140,6 +140,61 @@ Las fechas seleccionadas no representan etapas oficiales de construcción ni por
 Estas pruebas corresponden a una revisión funcional interna. La mejora no sustituye la iteración requerida a partir de las pruebas formales con usuarios.
 
 
+
+### Versión 7
+
+#### Iteración basada en las pruebas de usabilidad
+
+A partir de los comentarios obtenidos durante las pruebas de usabilidad, se reorganizó la página de inicio para facilitar la consulta de información por parte del ciudadano.
+
+El objetivo fue reducir la cantidad de información presentada de forma simultánea y facilitar el acceso a los registros diarios de la obra.
+
+| Hallazgo | Mejora implementada |
+|---|---|
+| Información útil poco clara | Se cambió el indicador a días que pudimos evaluar y se explicó su significado. |
+| Lenguaje demasiado técnico | Se simplificaron los textos y las clasificaciones diarias. |
+| Dificultad para encontrar información | Se incorporaron accesos rápidos en Inicio. |
+| Interés del usuario por el calendario | Se colocó el calendario antes de las secciones fotográficas. |
+| Fechas con y sin fotografías poco claras | Se incorporaron indicadores y una leyenda de disponibilidad. |
+| Exceso de información en pantalla | Se creó una ventana emergente con el resumen diario y detalles opcionales. |
+| Recorrido deslizante poco intuitivo | Se simplificaron los títulos e instrucciones de navegación. |
+
+La ventana emergente presenta primero una conclusión sobre la actividad observada, seguida de la cantidad de fotografías capturadas y aptas para evaluar.
+
+Los conteos de personas, maquinaria y las fuentes del análisis se pueden consultar mediante la opción Ver más detalles.
+
+Cuando no existen fotografías, se indica que no es posible determinar si hubo trabajo. Esto evita interpretar la ausencia de evidencia como ausencia de actividad.
+
+Se mantuvieron las funcionalidades desarrolladas en las versiones anteriores, incluyendo la narrativa de seis momentos y el recorrido fotográfico. También se conservaron las mejoras de los demás integrantes, como el comparador, las etiquetas de calidad y el botón Volver arriba.
+
+Durante las pruebas se identificó un problema de carga de imágenes en Inicio. Se resolvió utilizando la configuración no-referrer, previamente utilizada en el módulo de galería.
+
+#### Archivos modificados
+
+| Archivo | Cambio |
+|---|---|
+| frontend/index.html | Reorganización de Inicio y estructura de la ventana emergente. |
+| frontend/app.js | Calendario, resumen diario, navegación y carga de imágenes. |
+| frontend/recorrido.js | Lenguaje claro y corrección de carga de fotografías. |
+| frontend/momentos.js | Corrección de carga de fotografías. |
+| frontend/usabilidad.css | Estilos de las mejoras de usabilidad. |
+
+#### Pruebas funcionales
+
+| Prueba | Resultado |
+|---|---|
+| Carga de fotografías en Inicio | Correcto |
+| Calendario y ventana emergente | Correcto |
+| Consulta de fotografías por fecha | Correcto |
+| Visualización de detalles adicionales | Correcto |
+| Consulta del 11/02/2026: 40 fotos, 19 aptas | Correcto |
+| Consulta del 13/09/2025: ausencia de fotografías | Correcto |
+| Alto contraste | Correcto |
+| Adaptación a dispositivos móviles | Correcto |
+
+Estas comprobaciones corresponden a pruebas funcionales internas realizadas durante la implementación. La validación posterior con usuarios permitirá determinar si las mejoras reducen las dificultades identificadas inicialmente.
+
+
 ## 4. Principios de visualización aplicados
 
 ### Jerarquía visual
