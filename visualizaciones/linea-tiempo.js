@@ -18,6 +18,32 @@
   const DIAS_SEMANA = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
   let ui = null;
+  let origenDialogo = null;
+  let navegando = false;
+
+  function abrirDetalle() {
+    if (!ui || !ui.dialogo || ui.dialogo.open) return;
+
+    const pagina = document.getElementById('actividad');
+    if (pagina.hidden) return;
+
+    origenDialogo = document.activeElement;
+    navegando = false;
+    ui.dialogo.showModal();
+    ui.cerrar.focus();
+  }
+
+  document.addEventListener(
+    'diaraDetalleActividad', abrirDetalle
+  );
+
+  document.addEventListener('diaraVistaActiva', e => {
+    if (e.detail !== 'actividad' && ui?.dialogo?.open) {
+      navegando = true;
+      ui.dialogo.close();
+    }
+  });
+
   const botones = new Map(); // fecha -> botón del calendario
 
   function construir(contenedor) {
@@ -30,13 +56,68 @@
       detalle: el('section', { id: 'dv-detalle-dia', class: 'dv-detalle', tabindex: '-1', 'aria-live': 'polite', 'aria-label': 'Detalle del día seleccionado' }),
       tabla: el('div')
     };
+
+    ui.cerrar = el('button', {
+      type: 'button',
+      class: 'quiet',
+      text: 'Cerrar'
+    });
+
+    ui.dialogo = el('dialog', {
+      id: 'dv-dialogo-dia',
+      'aria-labelledby': 'dv-dialogo-titulo'
+    },
+      el('div', { class: 'dv-dialogo-cabecera' },
+        el('h2', {
+          id: 'dv-dialogo-titulo',
+          text: 'Resumen del d\u00eda'
+        }),
+        ui.cerrar
+      ),
+      ui.detalle
+    );
+
+    ui.cerrar.onclick = () => ui.dialogo.close();
+
+    ui.dialogo.addEventListener('click', e => {
+      const enlace = e.target.closest('a[href^="#"]');
+
+      if (enlace) {
+        navegando = true;
+        ui.dialogo.close();
+      }
+    });
+
+    ui.dialogo.addEventListener('close', () => {
+      if (!navegando) {
+        const destino = origenDialogo?.isConnected
+          ? origenDialogo
+          : botones.get(V.estado.fechaSeleccionada);
+
+        destino?.focus({ preventScroll: true });
+      }
+
+      origenDialogo = null;
+    });
+
+    ui.abrirDia = el('button', {
+      type: 'button',
+      class: 'quiet dv-abrir-dia',
+      text: 'Consultar el d\u00eda seleccionado',
+      onclick: abrirDetalle
+    });
+
     contenedor.append(
       el('header', { class: 'dv-encabezado' },
         el('p', { class: 'eyebrow', text: 'Visualización 2 · Línea de tiempo' }),
         el('h2', { text: 'Todos los días de la obra, en orden' }),
-        el('p', { class: 'dv-subtitulo', text: 'Cada cuadro es un día. El color, el símbolo y el texto indican qué se pudo observar. Un día gris no es un día sin trabajo: es un día sin evidencia.' })
+        el('p', { class: 'dv-subtitulo', text: 'Cada cuadro es un día. El color, el símbolo y el texto indican qué se pudo observar. Un día sin evidencia no significa que la obra estuviera detenida.' })
       ),
       ui.conteo,
+      el('p', {
+        class: 'dv-nota',
+        text: 'Los d\u00edas con el s\u00edmbolo \u00d7 no tienen fotos. Los d\u00edas con ? tienen evidencia insuficiente para determinar si hubo trabajo.'
+      }),
       el('div', { class: 'dv-linea-grid' },
         el('div', { class: 'dv-linea-calendario' }, ui.calendario),
         el('aside', { class: 'dv-linea-hitos', 'aria-label': 'Hitos de la evidencia' },
@@ -45,7 +126,8 @@
           ui.hitos
         )
       ),
-      ui.detalle,
+      ui.abrirDia,
+      ui.dialogo,
       ui.tabla
     );
   }
@@ -88,7 +170,10 @@
           type: 'button', role: 'gridcell', class: `dv-dia dv-e-${r.estado_dia}`, tabindex: '-1', 'data-fecha': iso,
           'aria-label': `${V.fmtFecha(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}: ${e.corto}`,
           title: `${V.fmtFecha(iso)} · ${e.corto}`,
-          onclick: () => V.seleccionarDia(iso, 'calendario'),
+          onclick: () => {
+            V.seleccionarDia(iso, 'calendario');
+            abrirDetalle();
+          },
           onkeydown: teclado
         }, el('span', { class: 'dv-dia-num', text: String(dia) }), el('span', { class: 'dv-dia-sim', 'aria-hidden': 'true', text: e.simbolo }));
         botones.set(iso, b);
@@ -180,7 +265,7 @@
     const { desde, hasta } = V.estado;
     const visibles = calcularHitos().filter(h => (h.hasta || h.desde) >= desde && h.desde <= hasta);
     if (!visibles.length) {
-      ui.hitos.replaceChildren(el('li', { class: 'dv-hito', text: 'No hay hitos registrados en este periodo.' }));
+      ui.hitos.replaceChildren(el('li', { class: 'dv-hito dv-hito-vacio', text: 'No hay hitos registrados en este periodo.' }));
       return;
     }
     const iconos = { inicio: '▶', fin: '■', alerta: '⚠', fuente: '◆', racha: '●' };
@@ -206,7 +291,18 @@
     const fecha = V.estado.fechaSeleccionada;
     const r = V.estado.porFecha.get(fecha);
     if (!r) { ui.detalle.replaceChildren(el('p', { text: 'Elija un día en el calendario o en el gráfico para ver su detalle.' })); return; }
-    const e = V.ESTADOS[r.estado_dia] || { simbolo: '–', largo: 'Sin clasificación', explicacion: '' };
+    const e = V.ESTADOS[r.estado_dia] || {
+      simbolo: '\u2013',
+      largo: 'Sin clasificaci\u00f3n',
+      explicacion: ''
+    };
+
+    const tieneFotos =
+      Number(r.n_fotos) > 0 ||
+      (r.fotografias || []).length > 0;
+
+    ui.abrirDia.textContent =
+      'Consultar el ' + V.fmtFecha(fecha);
     const conocido = V.conteosConocidos(r);
     const idx = V.estado.registros.indexOf(r);
     const anterior = V.estado.registros[idx - 1], siguiente = V.estado.registros[idx + 1];
@@ -243,7 +339,12 @@
       alertas.length ? el('ul', { class: 'dv-alertas-dia' }, alertas.map(a => el('li', null, el('strong', { text: `⚠ ${tituloAlerta(a)}: ` }), a.detalle || ''))) : null,
       fotos.length ? el('div', { class: 'dv-fotos' },
         fotos.map(f => el('figure', null,
-          el('img', { src: f.url, loading: 'lazy', class: f.invertida ? 'dv-invertida' : null, alt: `Foto de la cámara de la obra, ${V.fmtFecha(fecha)} a las ${String(f.hora).slice(0, 5)}`, onerror: ev => { ev.target.closest('figure').hidden = true; } }),
+          el('img', { referrerpolicy: 'no-referrer', src: f.url, loading: 'lazy', class: f.invertida ? 'dv-invertida' : null, alt: `Foto de la cámara de la obra, ${V.fmtFecha(fecha)} a las ${String(f.hora).slice(0, 5)}`, onerror: ev => {
+              ev.target.replaceWith(el('p', {
+                class: 'dv-nota',
+                text: 'No se pudo cargar esta fotograf\u00eda.'
+              }));
+            } }),
           el('figcaption', { text: `${String(f.hora).slice(0, 5)}${f.usable ? '' : ' · no útil'}${f.invertida ? ' · girada 180°' : ''}` })
         ))
       ) : null,
@@ -254,7 +355,16 @@
         el('p', { class: 'dv-nota', text: 'Texto generado por IA. Puede contener errores y no reemplaza una inspección.' })
       ) : null,
       el('div', { class: 'dv-acciones' },
-        el('a', { class: 'dv-boton', href: '#galeria', onclick: () => V.sincronizarPlataforma(fecha) }, 'Ver fotografías de este día'),
+        tieneFotos
+          ? el('a', {
+              class: 'dv-boton',
+              href: '#galeria',
+              onclick: () => V.sincronizarPlataforma(fecha)
+            }, 'Ver fotograf\u00edas de este d\u00eda')
+          : el('p', {
+              class: 'dv-nota',
+              text: 'No hay fotograf\u00edas disponibles para consultar.'
+            }),
         el('a', { class: 'dv-boton dv-boton-sec', href: '#inicio', onclick: () => V.sincronizarPlataforma(fecha) }, 'Ver en la ficha de la obra')
       ),
       el('p', { class: 'dv-nota', text: 'Actividad observada ≠ avance contractual. La cámara solo registra de 6 a. m. a 5 p. m. y una parte del terreno.' })
@@ -282,9 +392,7 @@
     }
     actualizarCalendario();
     actualizarDetalle();
-    if (motivo === 'dia' && origen === 'actividad') {
-      ui.detalle.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+
   }
 
   V.registrar('linea-tiempo', CONTENEDOR, render);

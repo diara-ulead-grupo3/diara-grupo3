@@ -35,18 +35,45 @@
       semanaTabla: el('div'),
       tabla: el('div')
     };
+
+    function verMas(titulo, ...contenido) {
+      const detalle = el('details', {
+        class: 'dv-detalles dv-usabilidad-detalle'
+      },
+        el('summary', { text: titulo }),
+        ...contenido
+      );
+
+      detalle.addEventListener('toggle', () => {
+        if (detalle.open &&
+            contenedor.offsetParent !== null) {
+          requestAnimationFrame(() => {
+            render(contenedor, { motivo: 'filtro' });
+          });
+        }
+      });
+
+      return detalle;
+    }
+
     contenedor.append(
       el('header', { class: 'dv-encabezado' },
         el('p', { class: 'eyebrow', text: 'Visualización 1 · Actividad detectada' }),
         el('h2', { text: '¿Cuándo se observó trabajo en la obra?' }),
         el('p', { class: 'dv-subtitulo', text: 'Personas y maquinaria vistas en las fotos de la cámara, día por día. Indican presencia de trabajo, no cuánto se ha construido.' })
       ),
-      ui.titular, ui.tarjetas, ui.leyenda, ui.grafico, ui.seleccion,
+      ui.titular,
+      verMas('Ver gr\u00e1fico de actividad diaria',
+        ui.tarjetas, ui.leyenda, ui.grafico, ui.seleccion),
       el('div', { class: 'dv-secundarios' },
         el('article', { class: 'dv-tarjeta-grafico' },
-          el('h3', { text: '¿Qué maquinaria se ve con más frecuencia?' }), ui.maquinariaSub, ui.maquinaria, ui.maquinariaTabla),
+          el('h3', { text: '¿Qué maquinaria se ve con más frecuencia?' }), ui.maquinariaSub,
+          verMas('Ver gr\u00e1fico y datos',
+            ui.maquinaria, ui.maquinariaTabla)),
         el('article', { class: 'dv-tarjeta-grafico' },
-          el('h3', { text: '¿Se trabaja también los fines de semana?' }), ui.semanaSub, ui.semana, ui.semanaTabla)
+          el('h3', { text: '¿Se trabaja también los fines de semana?' }), ui.semanaSub,
+          verMas('Ver gr\u00e1fico y datos',
+            ui.semana, ui.semanaTabla))
       ),
       el('details', { class: 'dv-detalles dv-como-leer' },
         el('summary', { text: '¿Cómo leer este gráfico?' }),
@@ -57,7 +84,7 @@
           el('li', null, el('strong', { text: 'Columnas grises con rayas: ' }), 'días en que las fotos no sirven o no llegaron. No hay forma de saber qué pasó, así que no se dibuja ningún valor (no es lo mismo que cero).'),
           el('li', null, el('strong', { text: 'Raya corta sobre la línea base: ' }), 'el día sí se pudo analizar y se contaron 0.'),
           el('li', null, 'La cámara solo toma fotos de 6 a. m. a 5 p. m. y no cubre todo el terreno.'),
-          el('li', null, 'Toque o haga clic en un día para ver su detalle en la línea de tiempo.')
+          el('li', null, 'Seleccione un día y pulse Ver resumen del día.')
         )
       ),
       el('p', { class: 'dv-fuente' },
@@ -74,11 +101,20 @@
     const r = V.resumenRango(regs);
     const pct = n => (r.total ? Math.round((n / r.total) * 100) : 0);
     const fuentes = new Set(regs.filter(V.conteosConocidos).map(x => (V.esGemini(x) ? 'g' : 'y')));
-    let texto = `Entre el ${V.fmtFecha(V.estado.desde)} y el ${V.fmtFecha(V.estado.hasta)} se observó actividad en ${V.fmtNum(r.conActividad)} de ${V.plural(r.total, 'día', 'días')} (${pct(r.conActividad)} %). `;
-    texto += r.desconocidos
-      ? `En ${V.plural(r.desconocidos, 'día', 'días')} (${pct(r.desconocidos)} %) las fotos no permiten saber qué pasó.`
-      : 'Todos los días del periodo tienen fotos útiles para analizar.';
-    if (fuentes.size === 2) texto += ' En este periodo se combinan dos métodos de conteo distintos, así que las alturas de las barras claras y oscuras no son comparables entre sí.';
+
+    let texto = r.total
+      ? `Se observ\u00f3 actividad en ${V.fmtNum(r.conActividad)} de ${V.fmtNum(r.total)} d\u00edas registrados (${pct(r.conActividad)} %).`
+      : 'No hay registros en el periodo seleccionado.';
+
+    if (r.desconocidos) {
+      texto += ` En ${V.fmtNum(r.desconocidos)} d\u00edas no hay evidencia suficiente para saber si hubo trabajo.`;
+    }
+
+
+    if (r.total > 0 && r.desconocidos === r.total) {
+      texto = `No hay evidencia suficiente para determinar si hubo trabajo en los ${V.fmtNum(r.total)} d\u00edas registrados del periodo seleccionado.`;
+    }
+
     ui.titular.textContent = texto;
 
     const conocidos = regs.filter(x => V.conteosConocidos(x) && Number.isFinite(x.personas_detectadas));
@@ -87,7 +123,7 @@
       ['Días con actividad observada', V.fmtNum(r.conActividad), `de ${V.plural(r.total, 'día', 'días')} del periodo; ${V.fmtNum(r.conteo.con_actividad_baja_calidad)} con fotos de baja calidad.`],
       ['Días sin información suficiente', V.fmtNum(r.desconocidos), `${V.fmtNum(r.conteo.no_se_puede_saber)} con fotos inservibles y ${V.fmtNum(r.conteo.sin_datos)} sin fotos. No implica que la obra estuviera detenida.`],
       ['Más personas en una misma foto', pico ? V.fmtNum(pico.personas_detectadas) : '—', pico ? `${V.fmtFecha(pico.fecha)} · ${V.fuenteCorta(pico)}.` : 'No hay días con conteos en este periodo.'],
-      ['Días sin actividad visible', V.fmtNum(r.conteo.sin_actividad_visible), 'Fotos útiles en las que no se vio a nadie trabajando.']
+      ['Días sin actividad visible', V.fmtNum(r.conteo.sin_actividad_visible), 'No se observó trabajo en las imágenes. Esto no demuestra que la obra estuviera detenida.']
     ];
     ui.tarjetas.replaceChildren(...tarjetas.map(([t, v, c]) => el('article', { class: 'dv-tarjeta' }, el('span', { text: t }), el('strong', { text: v }), el('p', { text: c }))));
   }
@@ -278,6 +314,8 @@
 
   /* ---------- Gráficos complementarios ---------- */
   function barrasHorizontales(div, etiquetas, valores, textos, hovers, color, alto) {
+    const panel = div.closest('.dv-usabilidad-detalle');
+    if (panel && !panel.open) return Promise.resolve();
     const c = V.colores();
     const maximo = Math.max(1, ...valores);
     return V.dibujar(div, [{
@@ -286,7 +324,15 @@
       text: textos, textposition: 'outside', cliponaxis: false, textfont: { color: c.texto },
       hovertext: hovers, hovertemplate: '%{hovertext}<extra></extra>'
     }], V.baseLayout({
-      height: alto, margin: { l: 10, r: V.esMovil() ? 62 : 110, t: 6, b: 6 },
+      height: V.esMovil()
+        ? Math.max(alto, etiquetas.length * 44 + 24)
+        : alto,
+      margin: {
+        l: 8,
+        r: V.esMovil() ? 54 : 110,
+        t: 12,
+        b: 12
+      },
       xaxis: { visible: false, range: [0, maximo * 1.05], fixedrange: true },
       yaxis: { autorange: 'reversed', fixedrange: true, automargin: true, tickfont: { color: c.texto }, ticks: '', showline: false }
     }));
@@ -307,9 +353,13 @@
       ui.maquinariaSub.textContent = 'En este periodo no hay días analizados con Gemini, que es la única fuente que identifica tipos de maquinaria.';
       ui.maquinaria.replaceChildren(); ui.maquinariaTabla.replaceChildren();
       if (V.hayPlotly()) window.Plotly.purge(ui.maquinaria);
+      ui.maquinaria.style.height = '';
+      ui.maquinaria.style.minHeight = '0';
+
       return;
     }
-    ui.maquinariaSub.textContent = `Número de días en que apareció cada tipo, entre ${V.plural(conLista.length, 'día analizado', 'días analizados')} con Gemini. El modelo abierto solo reconoce camiones, por eso esos días no se incluyen.`;
+    ui.maquinariaSub.textContent =
+      `El tipo de maquinaria m\u00e1s observado fue ${filas[0][0]}, presente en ${filas[0][1]} de ${conLista.length} d\u00edas analizados con Gemini. Los d\u00edas analizados solo con el modelo abierto no se incluyen.`;
     const pct = n => Math.round((n / conLista.length) * 100);
     const esOtros = f => f[0].startsWith('Otros');
     barrasHorizontales(ui.maquinaria, filas.map(f => f[0]), filas.map(f => f[1]),
@@ -320,33 +370,131 @@
     ui.maquinariaTabla.replaceChildren(V.tablaDatos('Días en que apareció cada tipo de maquinaria', ['Tipo de maquinaria', 'Días', '% de días analizados'], filas.map(f => [f[0], String(f[1]), `${pct(f[1])} %`])));
   }
 
+
   function dibujarSemana(regs) {
     const c = V.colores();
-    const nombres = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-    const base = nombres.map(() => ({ util: 0, activo: 0, sinInfo: 0 }));
+
+    const nombres = [
+      'Lunes', 'Martes', 'Mi\u00e9rcoles',
+      'Jueves', 'Viernes', 'S\u00e1bado', 'Domingo'
+    ];
+
+    const base = nombres.map(() => ({
+      util: 0,
+      activo: 0,
+      sinInfo: 0
+    }));
+
     regs.forEach(r => {
       const i = (V.aFecha(r.fecha).getDay() + 6) % 7;
+
       if (V.conteosConocidos(r)) {
         base[i].util += 1;
-        if (r.estado_dia !== 'sin_actividad_visible') base[i].activo += 1;
-      } else base[i].sinInfo += 1;
+
+        if (r.estado_dia !== 'sin_actividad_visible') {
+          base[i].activo += 1;
+        }
+      } else {
+        base[i].sinInfo += 1;
+      }
     });
-    const pct = b => (b.util ? Math.round((b.activo / b.util) * 100) : 0);
-    const totalUtil = base.reduce((a, b) => a + b.util, 0);
-    ui.semanaSub.textContent = `Porcentaje de días con actividad, contando solo los ${V.fmtNum(totalUtil)} días con fotos útiles. Los días sin información no se cuentan como días sin trabajo.`;
+
+    // Sin evidencia no equivale a cero actividad.
+
+    const pct = b => b.util
+      ? Math.round((b.activo / b.util) * 100)
+      : null;
+
+    const porcentajeTexto = b => b.util
+      ? `${pct(b)} %`
+      : 'Sin informaci\u00f3n';
+
+    const totalUtil = base.reduce(
+      (total, b) => total + b.util,
+      0
+    );
+
+    const finde = base.slice(5).reduce(
+      (total, b) => ({
+        util: total.util + b.util,
+        activo: total.activo + b.activo
+      }),
+      { util: 0, activo: 0 }
+    );
+
+    ui.semanaSub.textContent = finde.util
+      ? `Se observ\u00f3 actividad en ${finde.activo} de ${finde.util} d\u00edas de fin de semana que pudimos evaluar. Los d\u00edas sin evidencia suficiente no se incluyen.`
+      : 'No hay evidencia suficiente de fines de semana en este periodo.';
+
+    ui.semanaTabla.replaceChildren(
+      V.tablaDatos(
+        'Actividad por d\u00eda de la semana',
+        [
+          'D\u00eda',
+          'Con actividad',
+          'D\u00edas evaluables',
+          'Porcentaje',
+          'Sin informaci\u00f3n'
+        ],
+        base.map((b, i) => [
+          nombres[i],
+          b.util
+            ? String(b.activo)
+            : 'Sin informaci\u00f3n',
+          String(b.util),
+          porcentajeTexto(b),
+          String(b.sinInfo)
+        ]),
+        'Sin informaci\u00f3n significa que no hay d\u00edas evaluables para calcular el porcentaje. No equivale a 0 %.'
+      )
+    );
+
+    ui.semana.setAttribute(
+      'aria-label',
+      nombres.map((nombre, i) =>
+        `${nombre}: ${porcentajeTexto(base[i])}`
+      ).join('; ')
+    );
+
     if (!totalUtil) {
-      ui.semana.replaceChildren(); ui.semanaTabla.replaceChildren();
-      if (V.hayPlotly()) window.Plotly.purge(ui.semana);
-      ui.semanaSub.textContent = 'En este periodo no hay días con fotos útiles para calcularlo.';
+
+      if (V.hayPlotly()) {
+        window.Plotly.purge(ui.semana);
+      }
+
+      ui.semana.replaceChildren(
+        el('p', {
+          class: 'dv-nota',
+          text: 'No hay evidencia suficiente para calcular los porcentajes en este periodo.'
+        })
+      );
+
+      ui.semana.style.height = '';
+      ui.semana.style.minHeight = '0';
+
       return;
     }
-    barrasHorizontales(ui.semana, nombres, base.map(pct),
-      base.map(b => (b.util ? (V.esMovil() ? `${pct(b)} %` : `${pct(b)} % (${b.activo}/${b.util})`) : 'sin datos')),
-      base.map((b, i) => `<b>${nombres[i]}</b><br>Con actividad: ${b.activo} de ${b.util} días con fotos útiles (${pct(b)} %)<br>Sin información: ${b.sinInfo} días (no se cuentan)`),
-      c.fuerte, 300);
-    ui.semana.setAttribute('aria-label', `Porcentaje de días con actividad por día de la semana. ${nombres.map((n, i) => `${n}: ${pct(base[i])} %`).join('; ')}.`);
-    ui.semanaTabla.replaceChildren(V.tablaDatos('Actividad por día de la semana', ['Día', 'Con actividad', 'Con fotos útiles', '%', 'Sin información'],
-      base.map((b, i) => [nombres[i], String(b.activo), String(b.util), `${pct(b)} %`, String(b.sinInfo)])));
+
+    barrasHorizontales(
+      ui.semana,
+      nombres,
+      base.map(pct),
+
+      base.map(b =>
+        b.util
+          ? `${pct(b)} %`
+          : ''
+      ),
+
+      base.map((b, i) =>
+        b.util
+          ? `${nombres[i]}: actividad observada en ${b.activo} de ${b.util} d\u00edas evaluables (${pct(b)} %).`
+          : `${nombres[i]}: sin evidencia suficiente para calcular un porcentaje.`
+      ),
+
+      c.fuerte,
+      300
+    );
   }
 
   function actualizarSeleccion() {
@@ -356,11 +504,11 @@
     ui.seleccion.replaceChildren(
       el('span', { class: 'dv-sel-etiqueta', text: 'Día seleccionado' }),
       el('strong', { text: `${V.fmtFecha(r.fecha)} · ${e ? e.simbolo + ' ' + e.corto : 'Sin clasificación'}` }),
-      el('a', { href: '#dv-detalle-dia', class: 'dv-enlace', onclick: ev => {
-        ev.preventDefault();
-        const d = document.getElementById('dv-detalle-dia');
-        if (d) { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); d.focus({ preventScroll: true }); }
-      } }, 'Ver detalle en la línea de tiempo ↓')
+      el('button', { type: 'button', class: 'quiet dv-enlace', onclick: () => {
+        document.dispatchEvent(
+          new CustomEvent('diaraDetalleActividad')
+        );
+      } }, 'Ver resumen del día')
     );
   }
 
@@ -394,7 +542,9 @@
       dibujarMaquinaria(regs);
       dibujarSemana(regs);
     }
-    dibujarGrafico(regs);
+    if (ui.grafico.closest('.dv-usabilidad-detalle')?.open) {
+      dibujarGrafico(regs);
+    }
     actualizarSeleccion();
     const r = V.resumenRango(regs);
     ui.grafico.setAttribute('aria-label', `Gráfico de barras de actividad diaria del ${V.fmtFecha(V.estado.desde)} al ${V.fmtFecha(V.estado.hasta)}. ${r.conActividad} días con actividad, ${r.desconocidos} días sin información. Los valores están en la tabla de datos.`);

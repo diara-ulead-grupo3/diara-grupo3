@@ -57,6 +57,31 @@
       mesesNota: el('p', { class: 'dv-nota' }),
       tabla: el('div')
     };
+
+    function verMas(titulo, ...contenido) {
+      const detalle = el('details', {
+        class: 'dv-detalles dv-usabilidad-detalle'
+      },
+        el('summary', { text: titulo }),
+        ...contenido
+      );
+
+      detalle.addEventListener('toggle', () => {
+        if (detalle.open &&
+            contenedor.offsetParent !== null) {
+          requestAnimationFrame(() => {
+            render(contenedor, { motivo: 'filtro' });
+          });
+        }
+      });
+
+      return detalle;
+    }
+
+    ui.respuestaMeses = el('p', {
+      class: 'dv-nota'
+    });
+
     contenedor.append(
       el('header', { class: 'dv-encabezado' },
         el('p', { class: 'eyebrow', text: 'Visualización 3 · Panel de seguridad' }),
@@ -68,16 +93,17 @@
       el('section', { class: 'dv-bloque' },
         el('h3', { text: '¿Cuántos días se pudo observar cada equipo?' }),
         el('p', { class: 'dv-nota', text: 'Cada barra suma todos los días del periodo. Las partes grises con textura son días en que no se sabe.' }),
-        ui.leyenda,
-        ui.barras
+        verMas('Ver gr\u00e1fico de uso de equipo',
+          ui.leyenda, ui.barras)
       ),
       el('section', { class: 'dv-bloque' },
         el('h3', { text: 'Evolución mes a mes' }),
         el('p', { class: 'dv-nota', text: 'Número de días de cada mes según lo observado. Permite ver si el uso mejora o empeora y cuánta evidencia hay en cada mes.' }),
-        ui.meses,
-        ui.mesesNota
+        ui.respuestaMeses,
+        verMas('Ver gr\u00e1fico por mes',
+          ui.meses, ui.mesesNota)
       ),
-      el('details', { class: 'dv-detalles', open: true },
+      el('details', { class: 'dv-detalles' },
         el('summary', { text: '¿Qué significa cada estado?' }),
         el('dl', { class: 'dv-definiciones' }, CATEGORIAS.map(c => [
           el('dt', null, el('span', { class: `dv-muestra dv-s-${c.id}`, 'aria-hidden': 'true' }), `${c.simbolo} ${c.texto}`),
@@ -249,8 +275,31 @@
     const regs = V.registrosEnRango();
     actualizarTarjetas(regs);
     actualizarLeyenda();
-    dibujarBarras(regs);
-    dibujarMeses(regs);
+    const meses = [...new Set(
+      regs.map(r => r.fecha.slice(0, 7))
+    )];
+
+    const mesesCasco = meses.filter(m =>
+      regs.some(r => r.fecha.startsWith(m) &&
+        ['si', 'parcial', 'no'].includes(categoria(r, 'casco')))
+    ).length;
+
+    const mesesChaleco = meses.filter(m =>
+      regs.some(r => r.fecha.startsWith(m) &&
+        ['si', 'parcial', 'no'].includes(categoria(r, 'chaleco')))
+    ).length;
+
+    ui.respuestaMeses.textContent = meses.length
+      ? `Se pudo observar el casco en ${mesesCasco} de ${meses.length} meses y el chaleco en ${mesesChaleco}. No todos los meses tienen la misma cantidad de evidencia.`
+      : 'No hay registros en el periodo seleccionado.';
+
+    if (ui.barras.closest('.dv-usabilidad-detalle')?.open) {
+      dibujarBarras(regs);
+    }
+
+    if (ui.meses.closest('.dv-usabilidad-detalle')?.open) {
+      dibujarMeses(regs);
+    }
     actualizarTabla(regs);
   }
 

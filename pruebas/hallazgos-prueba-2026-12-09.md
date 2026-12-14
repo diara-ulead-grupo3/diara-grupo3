@@ -32,9 +32,9 @@ Con un solo participante los hallazgos son **indicativos**, no concluyentes. Dur
 | # | Mejora | Estado |
 |---|---|---|
 | 1 | Comparador solo con días que tienen fotos | Implementada (PR del 13-dic); pendiente de validar con usuarios |
-| 2 | Controles de Actividad más claros | Pendiente (Guadalupe) |
+| 2 | Controles de Actividad más claros | Implementada: selector de periodo simplificado y ayuda contextual; pendiente de validar con usuarios |
 | 3 | Tarjetas de las fotos en lenguaje claro, con leyenda | Implementada (PR del 13-dic); pendiente de validar con usuarios |
-| 4 | Gráficos más simples, con frase de respuesta | Pendiente (Guadalupe) |
+| 4 | Gráficos más simples, con frase de respuesta | Implementada: conclusiones prioritarias y gráficos desplegables; pendiente de validar con usuarios |
 | 5 | Botón «Volver arriba» | Implementada por Allan (`9798e2c`, 13-dic); pendiente de validar |
 | 6 | Destacar si hubo trabajo por encima de los conteos | Implementada en V7 (PR #20); comprobación funcional interna realizada; pendiente de validar con usuarios |
 | 7 | Más protagonismo al calendario | Implementada en V7 (PR #20); calendario priorizado y resumen diario interactivo; pendiente de validar con usuarios |
@@ -59,3 +59,15 @@ Se realizaron comprobaciones funcionales internas, incluyendo consultas de fecha
 Estas comprobaciones no sustituyen una nueva prueba con usuarios. No se presentan tiempos ni resultados de una segunda evaluación que todavía no se ha realizado.
 
 Documentación complementaria: `documentacion/plataforma-web.md`, sección Versión 7.
+
+## Iteración de las visualizaciones
+
+Se implementaron las correcciones correspondientes a los hallazgos 2 y 4 mediante un selector de periodo simplificado y conclusiones sencillas antes de los gráficos.
+
+Adicionalmente, se separaron el calendario y los hitos, se incorporaron ventanas emergentes, se simplificó el panel de Seguridad y se corrigieron problemas de distribución móvil.
+
+Se verificaron periodos personalizados y fechas sin fotografías. Los porcentajes que no pueden calcularse por falta de evidencia se presentan como Sin información.
+
+Los siete hallazgos priorizados cuentan con mejoras implementadas. Su validación posterior con usuarios sigue pendiente.
+
+Documentación complementaria: `documentacion/visualizaciones.md`, sección 12.

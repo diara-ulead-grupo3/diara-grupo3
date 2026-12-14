@@ -155,7 +155,7 @@ body.high-contrast .momento-fecha {
     .momentos-grid {
         grid-template-columns: none;
         grid-auto-flow: column;
-        grid-auto-columns: 86%;
+        grid-auto-columns: 100%;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         gap: 12px;
@@ -190,4 +190,27 @@ body.high-contrast .momento-fecha {
 
 body.high-contrast .momento-alerta {
     color: #ffdc70;
+}
+
+
+@media (max-width: 760px) {
+
+    .momentos-grid {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .momento-card {
+        min-width: 0;
+        scroll-snap-stop: always;
+    }
+
+    .momento-contenido {
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .momento-boton {
+        white-space: normal;
+    }
 }

@@ -287,3 +287,203 @@
   .dv-tabla :is(th, td) { min-width: 6.5em; overflow-wrap: normal; word-break: normal; hyphens: manual; }
   .dv-tabla :is(thead th, tbody th):first-child { min-width: 9em; }
 }
+
+
+/* Ajustes derivados de las pruebas de usabilidad */
+
+.dv-usabilidad-periodo {
+  display: grid;
+  gap: 10px;
+}
+
+.dv-usabilidad-periodo select {
+  width: 100%;
+  max-width: 420px;
+  min-height: 44px;
+}
+
+.dv-usabilidad-rango {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.dv-usabilidad-detalle {
+  margin-top: 12px;
+}
+
+.dv-usabilidad-detalle > summary {
+  cursor: pointer;
+}
+
+#linea-tiempo .dv-linea-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#linea-tiempo .dv-linea-hitos {
+  border-top: 1px solid var(--dv-linea);
+  padding-top: 18px;
+  margin-top: 8px;
+}
+
+#dv-detalle-dia {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 760px) {
+  .dv-usabilidad-rango {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dv-usabilidad-rango input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+
+/* Cierre de los ajustes de usabilidad */
+
+#actividad .saltos {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+#actividad .saltos button {
+  flex: 0 1 auto;
+}
+
+.dv-usabilidad-detalle > summary::before {
+  content: '\25B8';
+  margin-right: 8px;
+}
+
+.dv-usabilidad-detalle[open] > summary::before {
+  content: '\25BE';
+}
+
+#dv-dialogo-dia {
+  width: min(820px, calc(100% - 28px));
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 20px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+#dv-dialogo-dia::backdrop {
+  background: rgba(15, 23, 42, .62);
+}
+
+.dv-dialogo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dv-dialogo-cabecera h2 {
+  margin: 0;
+}
+
+#dv-dialogo-dia .dv-detalle {
+  border: 0;
+  padding: 12px 0 0;
+  margin: 0;
+}
+
+.dv-abrir-dia {
+  margin-top: 16px;
+  font-weight: 650;
+}
+
+body.high-contrast #dv-dialogo-dia {
+  background: #171717;
+  color: #ffffff;
+  border-color: #ffdc70;
+}
+
+@media (max-width: 760px) {
+  #actividad .saltos button {
+    flex: 1 1 auto;
+  }
+
+  #dv-dialogo-dia {
+    padding: 14px;
+  }
+}
+
+
+/* Correcciones de distribucion movil */
+
+.dv-grafico {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dv-usabilidad-detalle,
+.dv-tarjeta-grafico,
+.dv-secundarios,
+.dv-bloque {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dv-usabilidad-detalle[open] {
+  padding-bottom: 12px;
+}
+
+.dv-usabilidad-detalle .dv-grafico {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+
+  .dv-secundarios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dv-tarjeta-grafico,
+  .dv-bloque {
+    padding: 10px;
+  }
+
+  .dv-tabla-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .dv-usabilidad-detalle > summary {
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* Estado vacio de los hitos */
+
+.dv-hitos .dv-hito-vacio {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    background: var(--dv-fondo-2);
+    border-radius: 8px;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.dv-hitos:has(.dv-hito-vacio)::before {
+    display: none;
+}

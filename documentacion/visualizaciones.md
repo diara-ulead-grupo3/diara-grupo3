@@ -208,4 +208,60 @@ botones a la galería funcionando. Capturas en `documentacion/capturas-visualiza
 - Los conteos del modelo abierto (sep-2025 a feb-2026) no son comparables con los de Gemini.
 - No hay datos contractuales (cronograma, montos), así que no se muestra ningún porcentaje de avance.
 - Pendiente con Luis: exportar el arnés y usar `null` en los conteos de los días sin información.
-- Para la iteración después de las pruebas: ajustar textos y leyendas según lo que no se entienda.
+- Validar con usuarios las mejoras de usabilidad implementadas en diciembre.
+
+## 12. Iteración de usabilidad (14 de diciembre de 2026)
+
+Como complemento al trabajo original de Carmen Casco García, se realizaron mejoras en el módulo de visualizaciones a partir de los hallazgos de usabilidad.
+
+El objetivo fue facilitar la interpretación de los datos por parte de personas sin conocimientos técnicos, conservando los cálculos y las funcionalidades originales.
+
+| Hallazgo | Mejora implementada |
+|---|---|
+| Controles poco claros | Selector único de periodo con instrucciones y rango personalizado opcional. |
+| Gráficos complejos | Conclusiones sencillas antes de los gráficos. |
+| Exceso de información | Gráficos detallados y tablas desplegables. |
+| Navegación confusa | Selección de fechas sin desplazamiento inesperado. |
+| Calendario e hitos juntos | Distribución en secciones independientes. |
+| Dificultad para consultar fechas | Ventana emergente con el resumen diario. |
+| Fechas sin fotografías | Mensajes explicativos y enlaces disponibles solamente cuando existen fotos. |
+| Panel de Seguridad saturado | Gráficos detallados opcionales. |
+| Problemas en celular | Ajustes de altura y distribución de los gráficos. |
+| Porcentajes sin evidencia | Se muestra Sin información en lugar de 0 %. |
+| Periodos sin hitos | Mensaje legible dentro de su contenedor. |
+
+El filtro de periodo se mantiene sincronizado entre Actividad y Seguridad.
+
+Cuando un periodo carece completamente de evidencia suficiente, la conclusión explica que no es posible determinar si hubo trabajo, sin mostrar un porcentaje que pueda generar confusión.
+
+### Archivos modificados
+
+- `visualizaciones/comun.js`
+- `visualizaciones/actividad.js`
+- `visualizaciones/linea-tiempo.js`
+- `visualizaciones/seguridad.js`
+- `visualizaciones/visualizaciones.css`
+
+### Pruebas funcionales
+
+| Prueba | Resultado |
+|---|---|
+| Selector de periodo | Correcto |
+| Rango personalizado | Correcto |
+| Actualización de indicadores | Correcto |
+| Gráficos y tablas desplegables | Correcto |
+| Ventanas emergentes del calendario | Correcto |
+| Navegación hacia las fotografías | Correcto |
+| Periodo del 11 al 12 de febrero de 2026 | Correcto |
+| Periodo sin fotografías del 13 de septiembre de 2025 | Correcto |
+| Diferenciación entre cero y ausencia de evidencia | Correcto |
+| Distribución de los gráficos en celular | Correcto |
+| Mensaje de ausencia de hitos | Correcto |
+
+Las comprobaciones corresponden a pruebas funcionales internas realizadas durante la implementación.
+
+Los cambios atienden los hallazgos 2 y 4 de la prueba del 9 de diciembre y complementan las mejoras de la V7.
+
+No se modificaron los datos originales, los modelos de inteligencia artificial ni las reglas de clasificación.
+
+Queda pendiente repetir las tareas con usuarios para evaluar el impacto de las mejoras.

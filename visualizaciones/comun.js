@@ -49,7 +49,7 @@
       largo: 'Sin datos (la cámara no envió fotos)',
       simbolo: '×',
       grupo: 'desconocido',
-      explicacion: 'No llegó ninguna foto ese día (energía o conexión de la cámara). No significa que la obra estuviera detenida.'
+      explicacion: 'No hay fotografías registradas para ese día. No podemos determinar si hubo trabajo.'
     }
   };
   const ORDEN_ESTADOS = Object.keys(ESTADOS);
@@ -235,6 +235,20 @@
   function hayPlotly() { return typeof window.Plotly !== 'undefined'; }
 
   function dibujar(div, trazas, layout, alClic) {
+
+    if (div.getBoundingClientRect().width === 0) {
+      return Promise.resolve();
+    }
+
+    if (Number.isFinite(layout.height)) {
+      div.style.height = layout.height + 'px';
+      div.style.minHeight = layout.height + 'px';
+    }
+
+    div.style.width = '100%';
+    div.style.maxWidth = '100%';
+    layout.autosize = true;
+
     if (!hayPlotly()) {
       div.replaceChildren(el('p', { class: 'dv-aviso', text: 'No fue posible cargar la biblioteca de gráficos (Plotly.js). Los mismos datos están disponibles en la tabla de abajo.' }));
       return Promise.resolve();
@@ -288,52 +302,163 @@
     return lista;
   }
 
+
+  function opcionesPeriodo() {
+    return [
+      ...presets().map(p => ({
+        valor: 'p:' + p.id,
+        texto: p.texto,
+        desde: p.desde,
+        hasta: p.hasta
+      })),
+      ...meses().map(m => ({
+        valor: 'm:' + m.valor,
+        texto: m.texto,
+        desde: m.desde,
+        hasta: m.hasta
+      }))
+    ];
+  }
+
   function montarFiltro(contenedor, idBase) {
     const id = idBase || `dv-filtro-${filtros.length + 1}`;
-    const botones = presets().map(p => el('button', {
-      type: 'button', class: 'dv-chip', 'data-preset': p.id, 'aria-pressed': 'false',
-      onclick: () => fijarRango(p.desde, p.hasta)
-    }, p.texto));
-    const selMes = el('select', { id: `${id}-mes`, onchange: e => {
-      const m = meses().find(x => x.valor === e.target.value);
-      if (m) fijarRango(m.desde, m.hasta);
-    } }, el('option', { value: '', text: 'Elegir un mes…' }), meses().map(m => el('option', { value: m.valor, text: m.texto })));
-    const desde = el('input', { type: 'date', id: `${id}-desde`, min: estado.min, max: estado.max, onchange: e => e.target.value && fijarRango(e.target.value, estado.hasta) });
-    const hasta = el('input', { type: 'date', id: `${id}-hasta`, min: estado.min, max: estado.max, onchange: e => e.target.value && fijarRango(estado.desde, e.target.value) });
-    const resumen = el('p', { class: 'dv-filtro-resumen', 'aria-live': 'polite' });
 
-    const nodo = el('div', { class: 'dv-filtro', role: 'group', 'aria-label': 'Filtro de fechas para los gráficos' },
-      el('div', { class: 'dv-filtro-fila' },
-        el('span', { class: 'dv-filtro-titulo', text: 'Periodo' }),
-        el('div', { class: 'dv-chips' }, botones),
-        el('label', { class: 'dv-campo', for: `${id}-mes` }, 'Mes', selMes)
-      ),
-      el('div', { class: 'dv-filtro-fila' },
-        el('label', { class: 'dv-campo', for: `${id}-desde` }, 'Desde', desde),
-        el('label', { class: 'dv-campo', for: `${id}-hasta` }, 'Hasta', hasta),
-        resumen
-      )
+    const periodo = el('select', {
+      id: `${id}-periodo`,
+      'aria-describedby': `${id}-ayuda`
+    });
+
+    const desde = el('input', {
+      type: 'date',
+      id: `${id}-desde`,
+      min: estado.min,
+      max: estado.max
+    });
+
+    const hasta = el('input', {
+      type: 'date',
+      id: `${id}-hasta`,
+      min: estado.min,
+      max: estado.max
+    });
+
+    const rango = el('div', {
+      class: 'dv-usabilidad-rango',
+      hidden: true
+    },
+      el('label', { class: 'dv-campo' },
+        'Desde', desde),
+      el('label', { class: 'dv-campo' },
+        'Hasta', hasta),
+      el('button', {
+        type: 'button',
+        class: 'quiet',
+        onclick: () => {
+          if (desde.value && hasta.value &&
+              desde.value <= hasta.value) {
+            fijarRango(desde.value, hasta.value);
+          } else {
+            resumen.textContent =
+              'Seleccione un rango de fechas v\u00e1lido.';
+          }
+        }
+      }, 'Aplicar fechas')
     );
+
+    const resumen = el('p', {
+      class: 'dv-filtro-resumen',
+      'aria-live': 'polite'
+    });
+
+    const f = {
+      periodo, desde, hasta, rango, resumen,
+      personalizado: false
+    };
+
+    periodo.addEventListener('change', () => {
+      if (periodo.value === 'personalizado') {
+        f.personalizado = true;
+        rango.hidden = false;
+        return;
+      }
+
+      f.personalizado = false;
+      rango.hidden = true;
+
+      const elegido = opcionesPeriodo().find(
+        p => p.valor === periodo.value
+      );
+
+      if (elegido) {
+        fijarRango(elegido.desde, elegido.hasta);
+        actualizarFiltros();
+      }
+    });
+
+    const nodo = el('div', {
+      class: 'dv-filtro dv-usabilidad-periodo',
+      role: 'group',
+      'aria-label': 'Periodo de consulta'
+    },
+      el('label', {
+        class: 'dv-campo',
+        for: `${id}-periodo`
+      }, 'Periodo que desea consultar', periodo),
+      el('p', {
+        class: 'dv-nota',
+        id: `${id}-ayuda`,
+        text: 'Elija un periodo para actualizar los gr\u00e1ficos y el calendario. Las fechas se basan en el \u00faltimo registro disponible.'
+      }),
+      rango,
+      resumen
+    );
+
     contenedor.prepend(nodo);
-    filtros.push({ botones, selMes, desde, hasta, resumen });
+    filtros.push(f);
     actualizarFiltros();
   }
 
   function actualizarFiltros() {
-    const p = presets();
-    const m = meses();
-    const regs = registrosEnRango();
-    const r = resumenRango(regs);
+    if (!estado.min || !estado.max) return;
+
+    const opciones = opcionesPeriodo();
+    const r = resumenRango(registrosEnRango());
+
     for (const f of filtros) {
-      f.desde.value = estado.desde; f.hasta.value = estado.hasta;
-      f.desde.max = estado.hasta; f.hasta.min = estado.desde;
-      f.botones.forEach(b => {
-        const pr = p.find(x => x.id === b.dataset.preset);
-        b.setAttribute('aria-pressed', String(pr.desde === estado.desde && pr.hasta === estado.hasta));
-      });
-      const mes = m.find(x => x.desde === estado.desde && x.hasta === estado.hasta);
-      f.selMes.value = mes ? mes.valor : '';
-      f.resumen.textContent = `${fmtCorta(estado.desde)} – ${fmtCorta(estado.hasta)} · ${plural(r.total, 'día', 'días')} · ${fmtNum(r.conActividad)} con actividad · ${fmtNum(r.desconocidos)} sin información`;
+      f.periodo.replaceChildren(
+        ...opciones.map(p => el('option', {
+          value: p.valor,
+          text: p.texto
+        })),
+        el('option', {
+          value: 'personalizado',
+          text: 'Elegir mis propias fechas'
+        })
+      );
+
+      f.desde.min = estado.min;
+      f.desde.max = estado.max;
+      f.hasta.min = estado.min;
+      f.hasta.max = estado.max;
+
+      f.desde.value = estado.desde;
+      f.hasta.value = estado.hasta;
+
+      const actual = opciones.find(
+        p => p.desde === estado.desde &&
+             p.hasta === estado.hasta
+      );
+
+      f.periodo.value =
+        !f.personalizado && actual
+          ? actual.valor : 'personalizado';
+
+      f.rango.hidden =
+        f.periodo.value !== 'personalizado';
+
+      f.resumen.textContent =
+        `${fmtFecha(estado.desde)} al ${fmtFecha(estado.hasta)}. ` +
+        `${plural(r.total, 'd\u00eda', 'd\u00edas')} registrados.`;
     }
   }
 
@@ -419,6 +544,7 @@
     estado.max = registros.length ? registros[registros.length - 1].fecha : null;
     estado.desde = estado.min; estado.hasta = estado.max;
     estado.fechaSeleccionada = estado.max;
+    actualizarFiltros();
     modulos.forEach(m => { m.pendiente = true; });
     notificar('datos');
     cargarAlertas();
