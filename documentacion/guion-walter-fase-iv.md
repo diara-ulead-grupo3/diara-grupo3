@@ -1,6 +1,6 @@
 # Guion de Walter - Fase IV
 
-Versión: 16-dic-2026. Tono natural y directo. Orden acordado por el equipo: galería después de Guadalupe; usabilidad después de Allan. Apoyo elegido por Walter: diapositivas, sin demostración en vivo en sus bloques. Apoyo elegido por Walter: diapositivas, sin demostración en vivo en sus bloques. Propuesta de duración: unos 45 segundos por intervención, ajustable en el ensayo general de siete minutos. No sustituye ni modifica las notas de la presentación de Reychell.
+Versión: 16-dic-2026. Tono natural y directo. Orden acordado por el equipo: galería después de Guadalupe; usabilidad después de Allan. Apoyo elegido por Walter: diapositivas, sin demostración en vivo en sus bloques. Propuesta de duración: unos 45 segundos por intervención, ajustable en el ensayo general de siete minutos. No sustituye ni modifica las notas de la presentación de Reychell.
 
 ## 1. Galería y evidencia fotográfica
 
