@@ -50,7 +50,7 @@ def footer(canvas, doc):
     canvas.line(19 * mm, 15 * mm, 191 * mm, 15 * mm)
     canvas.setFont(NORMAL, 8)
     canvas.setFillColor(INK)
-    canvas.drawString(19 * mm, 11 * mm, "dIAra · Grupo 3 · Informe de integración · Validación con usuarios pendiente")
+    canvas.drawString(19 * mm, 11 * mm, "dIAra · Grupo 3 · Prueba: 9-dic-2026 · Sin segunda evaluación con usuarios")
     canvas.drawRightString(191 * mm, 11 * mm, f"{doc.page} / 2")
     canvas.restoreState()
 
@@ -117,5 +117,10 @@ def generar_anexos():
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--solo-informe", action="store_true", help="Conserva los anexos históricos sin regenerarlos")
+    args = parser.parse_args()
     generar_informe()
-    generar_anexos()
+    if not args.solo_informe:
+        generar_anexos()
