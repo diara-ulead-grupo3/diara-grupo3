@@ -65,15 +65,15 @@ La revisión comprueba muestras, no las 6.575 descargas. Drive puede cambiar su 
 
 ## Usabilidad e informe
 
-La evidencia inicial y su alcance están en `pruebas/hallazgos-iniciales.md`. El protocolo para la siguiente sesión está en `pruebas/protocolo-usabilidad.md` y la hoja de registro vacía en `pruebas/registro-usabilidad.csv`.
+La evidencia inicial y su alcance están en `pruebas/hallazgos-iniciales.md`. El protocolo está en `pruebas/protocolo-usabilidad.md`. La sesión del 9-dic-2026 está documentada en `pruebas/hallazgos-prueba-2026-12-09.md` y `pruebas/registro-usabilidad.csv`; el registro contiene comentarios de una persona y conserva como no registrados los datos que no se midieron.
 
-El informe de integración de dos páginas está en `output/pdf/informe-fase-iii.pdf`, con versión editable en `documentacion/informe-fase-iii.html`. Incorpora el aporte definitivo de Luis del 29-nov: costo de la muestra de 380 fotos y validación manual de 60 fotos. Se distingue el Gemini publicado por la CGR del modelo 3.5 usado por el grupo.
+El informe de integración de dos páginas está en `output/pdf/informe-fase-iii.pdf`, con versión editable en `documentacion/informe-fase-iii.html`. Conserva, identificado por su corte histórico, el aporte de Luis del 29-nov: costo de la muestra de 380 fotos y validación manual de 60 fotos. Se distingue el Gemini publicado por la CGR del modelo 3.5 usado por el grupo.
 
 `output/pdf/anexos-flujo-diara.pdf` adjunta los dos diagramas de Luis sin modificar sus cifras históricas; cada página identifica su corte del 28-nov. La tabla y cifras actuales del informe prevalecen para los resultados del 29-nov. Ambos PDFs tienen dos páginas y se revisaron visualmente tras renderizarlos.
 
 Se regeneran con Python, `reportlab` y `pypdf` mediante `python documentacion/generar-informe.py`. El generador lee el informe HTML y los diagramas del repositorio; no requiere servicios externos. Usa Segoe UI en Windows, con alternativa Helvetica.
 
-El cierre del informe final sigue dependiendo de la nueva sesión con personas usuarias y la consolidación de los módulos restantes del equipo. No se incorporan resultados de pruebas futuras.
+El informe se actualizó el 16-dic-2026 con los hallazgos del 9-dic y las mejoras integradas por el equipo. Se cierra con la evidencia existente: no se realizó una segunda prueba con usuarios. Las correcciones están implementadas y su efecto en comprensión sigue sin evaluarse.
 
 ## Verificación de integración con la versión actual del equipo
 
@@ -89,3 +89,11 @@ A partir de los hallazgos de `pruebas/hallazgos-prueba-2026-12-09.md` (13-dic):
 - **Tarjetas bajo las fotos (hallazgo 3):** la calidad se muestra en lenguaje ciudadano («✓ Foto nítida: se ve bien» o «⚠ Foto con problemas: borrosa…») en vez de «Calidad apta según control automático», y una leyenda sobre la cuadrícula explica qué muestra cada tarjeta. Función nueva: `etiquetaCalidad`.
 - Las pruebas automáticas pasan de 8 a 10 (`pruebas/galeria.test.cjs`). Verificado en 390 × 844 y 1280 × 900 sin errores de consola.
 - Estado: **implementado, pendiente de validar con usuarios** (repetir la tarea 2.4).
+
+## Cierre documental del 16-dic-2026
+
+- Informe de Fase III actualizado, de dos páginas: método y limitaciones de la sesión del 9-dic, siete hallazgos y respuesta implementada, con distinción entre verificación técnica y evaluación con usuarios.
+- Registro CSV reconciliado con el estado documentado el 14-dic: se actualizó únicamente `estado_verificacion` de cuatro filas; se conservaron los comentarios y los campos no registrados.
+- Diez pruebas automáticas de galería aprobadas con la base `1924a47`. No se repitió la revisión manual histórica como si fuera una sesión nueva.
+- Guion adaptable para las dos intervenciones de Walter: `documentacion/guion-walter-fase-iv.md`.
+- Para regenerar solo el informe y conservar los anexos históricos: `python documentacion/generar-informe.py --solo-informe`.
